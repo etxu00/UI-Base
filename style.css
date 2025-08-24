@@ -6,6 +6,13 @@
 /* GENERAL */
 :root {
   --font: 'Font', Verdana, Geneva, Tahoma, sans-serif;
+
+  /*  ESPACIADO  */
+  --padding: .5lh;
+  --padding-buttons: 8px;
+  --position-status-indicator-x: 22px;
+  --position-status-indicator-y: 6px;
+  --size-icon: 18px;
 }
 
 body {
@@ -37,6 +44,42 @@ body {
   &:has(#font_none:checked) {
     --font: auto;
   }
+
+  /* ESPACIADO */
+  &:has(#density_compact:checked) {
+    --gap-buttons: 0;
+    --padding-buttons: 6px;
+    --padding: 0;
+    --position-status-indicator-x: 20px;
+    --position-status-indicator-y: 4px;
+    --size-icon: 16px;
+  }
+
+  &:has(#density_default:checked) {
+    /* :root = default */
+  }
+
+  &:has(#density_comfortable:checked) {
+    --gap-buttons: 10px;
+    --padding: 1lh;
+    --padding-buttons: 10px;
+    --position-status-indicator-x: 28px;
+    --position-status-indicator-y: 8px;
+    --size-icon: 20px;
+  }
+}
+
+dialog {
+  padding: 0;
+
+  & > * {
+    padding: var(--padding);
+  }
+}
+
+/* Selector de todas las etiquetas que empiezan con "h" */
+h1, h2, h3, h4, h5, h6, p {
+  margin: var(--padding) 0;
 }
 
 /* CONFIGURACIÓN DE TEMAS ☀️ / 🌙  */
