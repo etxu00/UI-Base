@@ -2,6 +2,7 @@
 
 ## Funciones nuevas (features)
 - Manejo de temas claro y oscuro
+- Selección de fuentes de la UI
 
 ## Cambios
 - Se definio el tema del sistema como tema por defecto.
