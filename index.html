@@ -102,8 +102,39 @@
     necesidad de JavaScript. Su objetivo principal es ofrecer una estructura base sobre la cual
     puedes construir tu propia capa de personalización.
   </p>
+  <button onclick="dialog_preferences.open = true">Preferencias</button>
   <a href="https://github.com/etxu00/UI-Base" target="_blank" rel="noopener noreferrer">
     Ver en proyecto (GitHub)
   </a>
+  <dialog id="dialog_preferences" open>
+    <header>
+      <h7>Preferencias</h7>
+      <button class="min" type="button" title="Cerrar preferencias" data-shortcut="Esc"
+        onclick="dialog_preferences.open = false">
+        <i class="icon x"></i>
+        <span>Cerrar</span>
+      </button>
+    </header>
+    <section>
+      <!-- TEMA -->
+      <details open>
+        <summary>Tema</summary>
+        <section>
+          <label class="btn">
+            <input type="radio" id="theme_system" name="theme_color">
+            ⚙️ Sistema
+          </label>
+          <label class="btn">
+            <input type="radio" id="theme_dark" name="theme_color">
+            🌙 Oscuro
+          </label>
+          <label class="btn">
+            <input type="radio" id="theme_light" name="theme_color" checked>
+            ☀️ Claro
+          </label>
+        </section>
+      </details>
+    </section>
+  </dialog>
 </body>
 </html>
