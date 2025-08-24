@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UIBase: Tu UI de CRUD toma vida con HTML/CSS class-less. Menos código, más control. Personaliza estilos básicos directamente con CSS (¡olvídate del JS!). La base perfecta para crear un diseño único y propio. 🚀🎨">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+  <title>UI Base</title>
+</head>
+<body>
+  <div class="logo">
+    <span><&nbsp></span>
+    <div class="line"></div>
+    <style>
+      .logo {
+        --size: 24px;
+
+        box-sizing: border-box;
+        height: calc(var(--size) * 2);
+        position: relative;
+        width: calc(var(--size) * 2);
+
+        &:after {
+          border-top: var(--size) solid #212121;
+          border-left: var(--size) solid #212121;
+          border-bottom: var(--size) solid transparent;
+          border-right: var(--size) solid transparent;
+        }
+
+        &:before {
+          border-top: var(--size) solid transparent;
+          border-left: var(--size) solid transparent;
+          border-bottom: var(--size) solid #f5f5f5;
+          border-right: var(--size) solid #f5f5f5;
+        }
+
+        &:after,
+        &:before {
+          aspect-ratio: 1/1;
+          border-radius: 50%;
+          box-sizing: border-box;
+          content: '';
+          display: flex;
+          height: 0;
+          inset: 0;
+          position: absolute;
+          transform: rotate(-23deg);
+          width: 0;
+        }
+
+        span {
+          color: #757575;
+          font-family: monospace;
+          font-size: 22px;
+          font-weight: bold;
+          left: -1px;
+          letter-spacing: -3px;
+          line-height: 0;
+          position: absolute;
+          top: 22px;
+          z-index: 2;
+
+          &::after,
+          &::before {
+            font-family: 'Courier New', Courier, monospace;
+          }
+          &::after {
+            content: '}';
+            color: #4a86e8;
+          }
+
+          &::before {
+            content: '{';
+            color: #9900ff;
+          }
+        }
+
+        .line {
+          background: #757575;
+          border-radius: 10px;
+          height: 100%;
+          left: 22.5px;
+          position: absolute;
+          top: 0;
+          transform: rotate(22deg);
+          width: 2.3px;
+          z-index: 2;
+        }
+      }
+    </style>
+  </div>
+  <h1>UI Base {</ >}</h1>
+  <p>
+    UIBase es un proyecto HTML y CSS que provee una UI para un CRUD con un enfoque class-less que
+    reduce el marcado HTML y permite la personalización básica de la UI directamente con CSS sin
+    necesidad de JavaScript. Su objetivo principal es ofrecer una estructura base sobre la cual
+    puedes construir tu propia capa de personalización.
+  </p>
+  <a href="https://github.com/etxu00/UI-Base" target="_blank" rel="noopener noreferrer">
+    Ver en proyecto (GitHub)
+  </a>
+</body>
+</html>
