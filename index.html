@@ -102,7 +102,10 @@
     necesidad de JavaScript. Su objetivo principal es ofrecer una estructura base sobre la cual
     puedes construir tu propia capa de personalización.
   </p>
-  <button onclick="dialog_preferences.open = true">Preferencias</button>
+  <button data-shortcut="Ctrl + Enter" onclick="dialog_preferences.open = true">
+    <div class="icon">🎨</div>
+    <span>Preferencias</span>
+  </button>
   <a href="https://github.com/etxu00/UI-Base" target="_blank" rel="noopener noreferrer">
     Ver en proyecto (GitHub)
   </a>
@@ -165,18 +168,36 @@
         <summary>Espaciado</summary>
         <section>
           <label>
-            <input type="radio" id="density_compact" name="density">
+            <input type="radio" id="spacing_compact" name="spacing">
             ➖ Compacto
           </label>
           <label>
-            <input type="radio" id="density_default" name="density" checked>
-            🟰 Normal
+            <input type="radio" id="spacing_default" name="spacing" checked>
+            ☯️ Normal
           </label>
           <label>
-            <input type="radio" id="density_comfortable" name="density">
+            <input type="radio" id="spacing_comfortable" name="spacing">
             ➕ Cómodo
           </label>
         </section>
+      </details>
+      <!-- DENSIDAD DE INFORMACIÓN -->
+      <details open>
+        <summary>Densidad de información</summary>
+        <aside>
+          <label>
+            <input type="radio" id="density_compact" name="density">
+            🌒 Minima
+          </label>
+          <label>
+            <input type="radio" id="density_default" name="density" checked>
+            🌓 Normal
+          </label>
+          <label>
+            <input type="radio" id="density_comfortable" name="density">
+            🌕 Completa
+          </label>
+        </aside>
       </details>
     </section>
   </dialog>

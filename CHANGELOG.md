@@ -4,6 +4,8 @@
 - Manejo de temas claro y oscuro
 - Selección de fuentes de la UI
 - Espaciado de de elementos de la UI (compacto, normal y cómodo)
+- Densidad de información (compacta, normal y cómoda)
 
 ## Cambios
 - Se definio el tema del sistema como tema por defecto.
+- Se cambio el nombre de "Densidad de información" a "Espaciado".

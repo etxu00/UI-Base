@@ -46,7 +46,7 @@ body {
   }
 
   /* ESPACIADO */
-  &:has(#density_compact:checked) {
+  &:has(#spacing_compact:checked) {
     --gap-buttons: 0;
     --padding-buttons: 6px;
     --padding: 0;
@@ -55,17 +55,53 @@ body {
     --size-icon: 16px;
   }
 
-  &:has(#density_default:checked) {
+  &:has(#spacing_default:checked) {
     /* :root = default */
   }
 
-  &:has(#density_comfortable:checked) {
+  &:has(#spacing_comfortable:checked) {
     --gap-buttons: 10px;
     --padding: 1lh;
     --padding-buttons: 10px;
     --position-status-indicator-x: 28px;
     --position-status-indicator-y: 8px;
     --size-icon: 20px;
+  }
+
+  /* DENSIDAD DE INFORMACIÓN */
+  &:has(#density_compact:checked) {
+    /* 🚀 Tus variaciones van aqui, has algo grandioso 🎨 */
+
+    button span {
+      display: none;
+    }
+  }
+  
+  &:has(#density_default:checked) {
+    /* 🚀 Tus variaciones van aqui, has algo grandioso 🎨 */
+  }
+  
+  &:has(#density_comfortable:checked) {
+    /* 🚀 Tus variaciones van aqui, has algo grandioso 🎨 */
+
+    button[data-shortcut]::after {
+      display: block;
+    }
+  }
+}
+
+button {
+  align-items: center;
+  display: flex;
+  padding: var(--padding-buttons);
+  gap: var(--gap-buttons, 5px);
+
+  &[data-shortcut] {
+    
+    &::after {
+      display: none;
+      content: attr(data-shortcut);
+    }
   }
 }
 
