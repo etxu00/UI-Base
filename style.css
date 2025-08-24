@@ -1,11 +1,43 @@
+@font-face {
+  font-family: 'Font';
+  src: url('font-2.woff2') format('woff2');
+}
+
+/* GENERAL */
+:root {
+  --font: 'Font', Verdana, Geneva, Tahoma, sans-serif;
+}
+
 body {
   /* CONFIGURACIÓN DE TEMAS ☀️ / 🌙  */
   --background-color-value: 255, 255, 255;
   --background-color: rgb(var(--background-color-value));
   --color-text-value: 23, 23, 23;
   --color-text: rgb(var(--color-text-value));
-}
 
+  /* FUENTES */
+  font-family: var(--font);
+
+  &:has(#font_default:checked) {
+    --font: 'Font';
+  }
+
+  &:has(#font_system:checked) {
+    --font: system-ui;
+  }
+
+  &:has(#font_arial:checked) {
+    --font: Arial;
+  }
+
+  &:has(#font_simple:checked) {
+    --font: monospace;
+  }
+
+  &:has(#font_none:checked) {
+    --font: auto;
+  }
+}
 
 /* CONFIGURACIÓN DE TEMAS ☀️ / 🌙  */
 :is(body, dialog) {
