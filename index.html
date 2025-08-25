@@ -109,12 +109,755 @@
   <a href="https://github.com/etxu00/UI-Base" target="_blank" rel="noopener noreferrer">
     Ver en proyecto (GitHub)
   </a>
+
+  <section>
+    <style>
+      pre {
+        background: ghostwhite;
+        border: 1px solid silver;
+        padding: 1rem;
+      }
+
+      svg {
+        fill: none;
+        height: 24px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+        stroke: currentColor;
+        width: 24px;
+      }
+
+      table {
+        margin: 0 auto;
+      
+        div {
+          padding: 3lh 0;
+  
+          &:not(:last-child) {
+            border-bottom: 1px solid silver;
+          }
+        }
+      }
+
+    </style>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Minimo</th>
+          <th>Normal</th>
+          <th>Completo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <p class="min">
+              <div>
+                <button class="min">Notificaciones</button>
+                <pre><code>&lt;button class="min"&gt;Notificaciones&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min">🔔 Notificaciones</button>
+                <pre><code>&lt;button class="min"&gt;🔔 Notificaciones&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-status>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-status&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-status style="--color-status: darkviolet">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-status style="--color-status: darkviolet"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-status="red">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-status="red"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-counter>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-counter&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-counter="99+">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-counter="99+"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-counter="99+" data-status="blue">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-counter="99+" data-status="blue"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-counter="99+" data-status="blue" style="--color-status: chartreuse;">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-counter="99+" data-status="chartreuse" style="--color-status: blue;"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-shortcut="Ctrl + Shift + N">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-shortcut="Ctrl + Shift + N"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-shortcut="Ctrl + Shift + N" data-status>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-shortcut="Ctrl + Shift + N" data-status&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-shortcut="Ctrl + Shift + N" data-status="red">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-shortcut="Ctrl + Shift + N" data-status="red"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="min" data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="min" data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+            </p>
+          </td>
+          <td>
+            <p class="min">
+              <div>
+                <button>Notificaciones</button>
+                <pre><code>&lt;button&gt;Notificaciones&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button>🔔 Notificaciones</button>
+                <pre><code>&lt;button&gt;🔔 Notificaciones&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-status>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-status&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-status style="--color-status: darkviolet">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-status style="--color-status: darkviolet"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-status="red">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-status="red"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-counter>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-counter&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-counter="99+">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-counter="99+"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-counter="99+" data-status="blue">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-counter="99+" data-status="blue"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-counter="99+" data-status="blue" style="--color-status: chartreuse;">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-counter="99+" data-status="chartreuse" style="--color-status: blue;"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-shortcut="Ctrl + Shift + N">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-shortcut="Ctrl + Shift + N"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-shortcut="Ctrl + Shift + N" data-status>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-shortcut="Ctrl + Shift + N" data-status&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-shortcut="Ctrl + Shift + N" data-status="red">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-shortcut="Ctrl + Shift + N" data-status="red"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+            </p>
+          </td>
+          <td>
+            <p class="full">
+              <div>
+                <button class="full">Notificaciones</button>
+                <pre><code>&lt;button class="full"&gt;Notificaciones&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full">🔔 Notificaciones</button>
+                <pre><code>&lt;button class="full"&gt;🔔 Notificaciones&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-status>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-status&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-status style="--color-status: darkviolet">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-status style="--color-status: darkviolet"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-status="red">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-status="red"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-counter>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-counter&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-counter="99+">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-counter="99+"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-counter="99+" data-status="blue">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-counter="99+" data-status="blue"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-counter="99+" data-status="blue" style="--color-status: chartreuse;">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-counter="99+" data-status="chartreuse" style="--color-status: blue;"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-shortcut="Ctrl + Shift + N">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-shortcut="Ctrl + Shift + N"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-shortcut="Ctrl + Shift + N" data-status>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-shortcut="Ctrl + Shift + N" data-status&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-shortcut="Ctrl + Shift + N" data-status="red">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-shortcut="Ctrl + Shift + N" data-status="red"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+              <div>
+                <button class="full" data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                  </svg>
+                  <span>Notificaciones</span>
+                </button>
+                <pre><code>&lt;button class="full" data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+"&gt;
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+    &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+    &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+    &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+  &lt;/svg&gt;
+  &lt;span&gt;Notificaciones&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+              </div>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <!--
+    <pre>
+      <code>
+        &lt;button class="min" data-status="danger" data-counter="+99" title="Muestra las notificaciones"&gt;
+          &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
+            &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
+            &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
+            &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
+          &lt;/svg&gt;
+          &lt;span&gt;Notificaciones&lt;/span&gt;
+        &lt;/button&gt;
+      </code>
+    </pre>
+  -->
+  
   <dialog id="dialog_preferences" open>
     <header>
       <h7>Preferencias</h7>
       <button class="min" type="button" title="Cerrar preferencias" data-shortcut="Esc"
         onclick="dialog_preferences.open = false">
-        <i class="icon x"></i>
+        <div class="icon">✖️</div>
         <span>Cerrar</span>
       </button>
     </header>
@@ -124,7 +867,7 @@
         <summary>Tema</summary>
         <section>
           <label class="btn">
-            <input type="radio" id="theme_system" name="theme_color" checked>
+            <input type="radio" id="theme_system" name="theme_color">
             ⚙️ Sistema
           </label>
           <label class="btn">
@@ -132,7 +875,7 @@
             🌙 Oscuro
           </label>
           <label class="btn">
-            <input type="radio" id="theme_light" name="theme_color">
+            <input type="radio" id="theme_light" name="theme_color" checked>
             ☀️ Claro
           </label>
         </section>
