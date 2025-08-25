@@ -113,7 +113,7 @@
   <section>
     <style>
       pre {
-        background: ghostwhite;
+        background: rgba(125, 125, 125, 0.5);
         border: 1px solid silver;
         padding: 1rem;
       }
@@ -141,6 +141,317 @@
       }
 
     </style>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">
+            toolbar
+            <pre><code>&lt;div class="toolbar"&gt;
+&lt;button&gt;...&lt;/button&gt;
+...
+&lt;button&gt;...&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </th>
+          <th scope="col">
+            menu
+            <pre><code>&lt;div class="menu"&gt;
+&lt;button&gt;...&lt;/button&gt;
+...
+&lt;button&gt;...&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </th>
+          <th scope="col">
+            tiles
+            <pre><code>&lt;div class="tiles"&gt;
+&lt;button&gt;...&lt;/button&gt;
+...
+&lt;button&gt;...&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <section class="toolbar">
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M4 15l3 3l3 -3" />
+                  <path d="M7 6v12" />
+                  <path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4z" />
+                  <path d="M17 14l-3.5 6h7z" />
+                </svg>
+                <span>Ordenar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M4 4h6v6h-6z" />
+                  <path d="M14 4h6v6h-6z" />
+                  <path d="M4 14h6v6h-6z" />
+                  <path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                </svg>
+                <span>Agrupar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" />
+                  <path d="M20 4v5h-5" />
+                </svg>
+                <span>Actualizar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 9h.01" />
+                  <path d="M11 12h1v4h1" />
+                  <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                </svg>
+                <span>Información</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 6l8 0" />
+                  <path d="M16 6l4 0" />
+                  <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 12l2 0" />
+                  <path d="M10 12l10 0" />
+                  <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 18l11 0" />
+                  <path d="M19 18l1 0" />
+                </svg>
+                <span>Preferencias</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" />
+                </svg>
+                <span>Favoritos</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+                  <path d="M21 21l-6 -6" />
+                </svg>
+                <span>Buscar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                </svg>
+                <span>Inicio</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M9 6l11 0" />
+                  <path d="M9 12l11 0" />
+                  <path d="M9 18l11 0" />
+                  <path d="M5 6l0 .01" />
+                  <path d="M5 12l0 .01" />
+                  <path d="M5 18l0 .01" />
+                </svg>
+                <span>Ver</span>
+              </button>
+            </section>
+          </td>
+          <td>
+            <section class="menu">
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M4 15l3 3l3 -3" />
+                  <path d="M7 6v12" />
+                  <path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4z" />
+                  <path d="M17 14l-3.5 6h7z" />
+                </svg>
+                <span>Ordenar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M4 4h6v6h-6z" />
+                  <path d="M14 4h6v6h-6z" />
+                  <path d="M4 14h6v6h-6z" />
+                  <path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                </svg>
+                <span>Agrupar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" />
+                  <path d="M20 4v5h-5" />
+                </svg>
+                <span>Actualizar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 9h.01" />
+                  <path d="M11 12h1v4h1" />
+                  <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                </svg>
+                <span>Información</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 6l8 0" />
+                  <path d="M16 6l4 0" />
+                  <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 12l2 0" />
+                  <path d="M10 12l10 0" />
+                  <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 18l11 0" />
+                  <path d="M19 18l1 0" />
+                </svg>
+                <span>Preferencias</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" />
+                </svg>
+                <span>Favoritos</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+                  <path d="M21 21l-6 -6" />
+                </svg>
+                <span>Buscar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                </svg>
+                <span>Inicio</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M9 6l11 0" />
+                  <path d="M9 12l11 0" />
+                  <path d="M9 18l11 0" />
+                  <path d="M5 6l0 .01" />
+                  <path d="M5 12l0 .01" />
+                  <path d="M5 18l0 .01" />
+                </svg>
+                <span>Ver</span>
+              </button>
+            </section>
+          </td>
+          <td>
+            <section class="tiles" style="--column-grid: 3">
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M4 15l3 3l3 -3" />
+                  <path d="M7 6v12" />
+                  <path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4z" />
+                  <path d="M17 14l-3.5 6h7z" />
+                </svg>
+                <span>Ordenar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M4 4h6v6h-6z" />
+                  <path d="M14 4h6v6h-6z" />
+                  <path d="M4 14h6v6h-6z" />
+                  <path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                </svg>
+                <span>Agrupar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" />
+                  <path d="M20 4v5h-5" />
+                </svg>
+                <span>Actualizar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 9h.01" />
+                  <path d="M11 12h1v4h1" />
+                  <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                </svg>
+                <span>Información</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 6l8 0" />
+                  <path d="M16 6l4 0" />
+                  <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 12l2 0" />
+                  <path d="M10 12l10 0" />
+                  <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                  <path d="M4 18l11 0" />
+                  <path d="M19 18l1 0" />
+                </svg>
+                <span>Preferencias</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" />
+                </svg>
+                <span>Favoritos</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+                  <path d="M21 21l-6 -6" />
+                </svg>
+                <span>Buscar</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                </svg>
+                <span>Inicio</span>
+              </button>
+              <button data-shortcut="Ctrl + Shift + N" data-status="red" data-counter="99+">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M9 6l11 0" />
+                  <path d="M9 12l11 0" />
+                  <path d="M9 18l11 0" />
+                  <path d="M5 6l0 .01" />
+                  <path d="M5 12l0 .01" />
+                  <path d="M5 18l0 .01" />
+                </svg>
+                <span>Ver</span>
+              </button>
+            </section>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
     <table>
       <thead>
@@ -837,20 +1148,6 @@
       </tbody>
     </table>
   </section>
-  <!--
-    <pre>
-      <code>
-        &lt;button class="min" data-status="danger" data-counter="+99" title="Muestra las notificaciones"&gt;
-          &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;
-            &lt;path stroke="none" d="M0 0h24v24H0z" fill="none" /&gt;
-            &lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /&gt;
-            &lt;path d="M9 17v1a3 3 0 0 0 6 0v-1" /&gt;
-          &lt;/svg&gt;
-          &lt;span&gt;Notificaciones&lt;/span&gt;
-        &lt;/button&gt;
-      </code>
-    </pre>
-  -->
   
   <dialog id="dialog_preferences" open>
     <header>
@@ -867,7 +1164,7 @@
         <summary>Tema</summary>
         <section>
           <label class="btn">
-            <input type="radio" id="theme_system" name="theme_color">
+            <input type="radio" id="theme_system" name="theme_color" checked>
             ⚙️ Sistema
           </label>
           <label class="btn">
@@ -875,7 +1172,7 @@
             🌙 Oscuro
           </label>
           <label class="btn">
-            <input type="radio" id="theme_light" name="theme_color" checked>
+            <input type="radio" id="theme_light" name="theme_color">
             ☀️ Claro
           </label>
         </section>
