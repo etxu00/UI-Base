@@ -12,6 +12,11 @@
   --radius-buttons: 0;
   --gap-buttons: .25lh;
 
+  /* ESTILOS */
+  --background-buttons: rgba(var(--color-text-value), 0.1);
+  --color-1: rgb(0, 56, 223);
+  --color-buttons: inherit;
+
   /*  ESPACIADO  */
   --padding: .5lh;
   --padding-buttons: 8px;
@@ -73,6 +78,30 @@ body {
     --size-icon: 20px;
   }
 
+  /* ESTILOS */
+
+  /* FONDO */
+  &:has(#style_background:not(:checked)) {
+    --background-buttons: transparent;
+  }
+
+  &:has(#style_simple:checked) {
+    --color-buttons: var(--color-1, inherit);
+  }
+
+  /* REDONDEO */
+  &:has(#style_circle:checked) {
+    --radius-buttons: 3lh;
+  }
+
+  &:has(#style_square:checked) {
+    /* :root = default */
+  }
+
+  &:has(#style_rounded:checked) {
+    --radius-buttons: .5lh;
+  }
+
   /* DENSIDAD DE INFORMACIÓN */
   &:has(#density_compact:checked) {
     /* 🚀 Tus variaciones van aqui, has algo grandioso 🎨 */
@@ -125,22 +154,32 @@ button, summary, .btn, .button {
   /* ESTADOS DOM */
   &:active:hover:focus {
     color: var(--color-1, inherit);
-    background: rgba(var(--color-text-value), 0.25) !important;
+    background-color: rgba(var(--color-text-value), 0.25);
   }
 
+  &:has(input:checked) span:before {
+    background-color: var(--color-1);
+    border-radius: 1lh;
+    content: '';
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 4px;
+  }
   &:has(input:checked):hover {
     color: var(--color-buttons, inherit);
-    background: var(--background-buttons, rgba(var(--color-text-value), 0.1));
+    background-color: var(--background-buttons, rgba(var(--color-text-value), 0.1));
   }
 
   &:has(input:checked):focus:hover {
     color: var(--color-buttons, inherit);
-    background: var(--background-buttons, rgba(var(--color-text-value), 0.15));
+    background-color: var(--background-buttons, rgba(var(--color-text-value), 0.15));
   }
 
-  &:is(:focus, :hover) {
+  &:focus, &:hover {
     color: var(--color-buttons, inherit);
-    background: var(--background-buttons, rgba(var(--color-text-value), 0.05));
+    background-color: var(--background-buttons, rgba(var(--color-text-value), 0.05));
   }
 
   &[disabled] {
