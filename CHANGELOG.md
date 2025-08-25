@@ -14,3 +14,4 @@
 - Se definio el tema del sistema como tema por defecto.
 - Se cambio el nombre de "Densidad de información" a "Espaciado".
 - Ajuste en el tamaño de los iconos <svg> ajustado al "Espaciado".
+- Ajustes a iconos y estilos del <dialog>.
