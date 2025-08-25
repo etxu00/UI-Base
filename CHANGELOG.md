@@ -15,3 +15,4 @@
 - Se cambio el nombre de "Densidad de información" a "Espaciado".
 - Ajuste en el tamaño de los iconos <svg> ajustado al "Espaciado".
 - Ajustes a iconos y estilos del <dialog>.
+- Corrección de estilos para <dialog> y estilos generales en los input:checked.

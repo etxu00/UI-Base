@@ -157,16 +157,6 @@ button, summary, .btn, .button {
     background-color: rgba(var(--color-text-value), 0.25);
   }
 
-  &:has(input:checked) span:before {
-    background-color: var(--color-1);
-    border-radius: 1lh;
-    content: '';
-    height: 100%;
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: 4px;
-  }
   &:has(input:checked):hover {
     color: var(--color-buttons, inherit);
     background-color: var(--background-buttons, rgba(var(--color-text-value), 0.1));
