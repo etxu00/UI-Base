@@ -9,6 +9,7 @@
 - Disposición para lista de botones (menu, mosaico, barra)
 - Lista de opciones
 - Estilos para botones al hacer hover
+- Se agrego una página para demostración de avances
 
 ## Cambios
 - Se definio el tema del sistema como tema por defecto.

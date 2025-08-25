@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UIBase: Tu UI de CRUD toma vida con HTML/CSS class-less. Menos código, más control. Personaliza estilos básicos directamente con CSS (¡olvídate del JS!). La base perfecta para crear un diseño único y propio. 🚀🎨">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-rows: auto auto 1fr auto;
+      margin: 0;
+      min-height: 100dvh;
+
+      & > * {
+        --border: 1px solid;
+
+        padding: var(--padding, 1rem);
+
+        &:not(dialog) {
+          border-bottom: var(--border);
+          border-left: var(--border);
+        }
+      }
+
+      & > aside {
+        grid-column: 3 / -1;
+        grid-row: 2 / -1;
+      }
+
+      & > footer {
+        grid-column: 2 / -1;
+        grid-row: 4 / -1;
+      }
+
+      & > header {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+      }
+
+      & > main {
+        grid-column: 2 / 3;
+        grid-row: 3 / 4;
+      }
+
+      & > nav {
+        grid-column: 1 / 2;
+        grid-row: 2 / -1;
+      }
+
+      & > section {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+
+        grid-column: 1 / 5;
+        grid-row: 1 / 2;
+
+        p {
+          margin: 0 auto 0 var(--padding, 1lh);
+        }
+      }
+    }
+
+    nav {
+      display: grid;
+      grid-template-rows: auto 1fr auto !important;
+
+      header { grid-row: 1 / 2 }
+      footer { grid-row: 3 / 4 }
+      nav { 
+        display: flex;
+        flex-direction: column;
+        grid-row: 2 / 3;
+      }
+    }
+
+    svg {
+      fill: none;
+      height: var(--size-icon, 24px);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+      stroke: currentColor;
+      width: var(--size-icon, 24px);
+    }
+  </style>
+  <style>
+    dialog {
+      left: 50dvw;
+      margin: 0;
+      max-width: calc(100dvw - 2lh);
+      position: fixed;
+      top: 50dvh;
+      transform: translate(-50%, -50%);
+      width: 400px;
+
+      label {
+        position: relative;
+      }
+      
+      label:has(input:checked) span:before {
+        background-color: var(--color-1);
+        border-radius: 1lh;
+        content: '';
+        height: 100%;
+        left: -5px;
+        position: absolute;
+        top: 0;
+        width: 4px;
+      }
+
+      header {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      hr {
+        width: 100%;
+        margin: 0;
+      }
+
+      input {
+        display: none;
+      }
+
+      section {
+        display: grid;
+        gap: .5lh;
+      }
+
+      summary {
+        width: 100% !important;
+        display: block !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+  <title>Demo</title>
+</head>
+<body>
+  <aside id="aside">
+    <span>aside</span>
+    <button class="min" title="Cerrar" onclick="aside.remove()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M18 6l-12 12" />
+        <path d="M6 6l12 12" />
+      </svg>
+      <span>Cerrar</span>
+    </button>
+  </aside>
+  <footer>footer</footer>
+  <header>header</header>
+  <main>Main</main>
+  <nav>
+    <header>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+          <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+          <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+        </svg>
+        <span>Inicio</span>
+      </a>
+    </header>
+    <nav>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M12 8l0 4l2 2" />
+          <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />
+        </svg>
+        <span>Bitacora de movimientos</span>
+      </a>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M3 4l18 0" />
+          <path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" />
+          <path d="M12 16l0 4" />
+          <path d="M9 20l6 0" />
+          <path d="M8 12l3 -3l2 2l3 -3" />
+        </svg>
+        <span>Resumen mensual</span>
+      </a>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M15 11v.01" />
+          <path
+            d="M16 3l0 3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342a6.008 6.008 0 0 1 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3z" />
+        </svg>
+        <span>Ahorros</span>
+      </a>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M9.88 9.878a3 3 0 1 0 4.242 4.243m.58 -3.425a3.012 3.012 0 0 0 -1.412 -1.405" />
+          <path d="M10 6h9a2 2 0 0 1 2 2v8c0 .294 -.064 .574 -.178 .825m-2.822 1.175h-13a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h1" />
+          <path d="M18 12l.01 0" />
+          <path d="M6 12l.01 0" />
+          <path d="M3 3l18 18" />
+        </svg>
+        <span>Deudas</span>
+      </a>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M13 21h-7a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v3" />
+          <path d="M16 3v4" />
+          <path d="M8 3v4" />
+          <path d="M4 11h12.5" />
+          <path d="M21 15h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+          <path d="M19 21v1m0 -8v1" />
+        </svg>
+        <span>Egresos</span>
+      </a>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+          <path d="M3 8a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
+          <path d="M18 12h.01" />
+          <path d="M6 12h.01" />
+        </svg>
+        <span>Ingresos</span>
+      </a>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M3.5 5.5l1.5 1.5l2.5 -2.5" />
+          <path d="M3.5 11.5l1.5 1.5l2.5 -2.5" />
+          <path d="M3.5 17.5l1.5 1.5l2.5 -2.5" />
+          <path d="M11 6l9 0" />
+          <path d="M11 12l9 0" />
+          <path d="M11 18l9 0" />
+        </svg>
+        <span>Objetivos</span>
+      </a>
+    </nav>
+    <footer>
+      <a href="" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+          <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+        </svg>
+        <span>Configuración</span>
+      </a>
+    </footer>
+  </nav>
+  <section id="section">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 2c5.523 0 10 4.477 10 10a10 10 0 0 1 -19.995 .324l-.005 -.324l.004 -.28c.148 -5.393 4.566 -9.72 9.996 -9.72zm0 9h-1l-.117 .007a1 1 0 0 0 0 1.986l.117 .007v3l.007 .117a1 1 0 0 0 .876 .876l.117 .007h1l.117 -.007a1 1 0 0 0 .876 -.876l.007 -.117l-.007 -.117a1 1 0 0 0 -.764 -.857l-.112 -.02l-.117 -.006v-3l-.007 -.117a1 1 0 0 0 -.876 -.876l-.117 -.007zm.01 -3l-.127 .007a1 1 0 0 0 0 1.986l.117 .007l.127 -.007a1 1 0 0 0 0 -1.986l-.117 -.007z" />
+    </svg>
+    <p>Título de la sección</p>
+    <button class="min" title="Cerrar" onclick="section.remove()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M18 6l-12 12" />
+        <path d="M6 6l12 12" />
+      </svg>
+      <span>Cerrar</span>
+    </button>
+  </section>
+  <dialog id="dialog_preferences">
+    <header>
+      <h7>Preferencias</h7>
+      <button class="min" type="button" title="Cerrar preferencias" data-shortcut="Esc"
+        onclick="dialog_preferences.open = false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M18 6l-12 12" />
+          <path d="M6 6l12 12" />
+        </svg>
+        <span>Cerrar</span>
+      </button>
+    </header>
+    <section>
+      <!-- TEMA -->
+      <details open>
+        <summary>Tema</summary>
+        <section>
+          <label class="btn">
+            <input type="radio" id="theme_system" name="theme_color" checked>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-settings">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" />
+              <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+            </svg>
+            <span>Sistema</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="theme_dark" name="theme_color">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-moon">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+            </svg>
+            <span>Oscuro</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="theme_light" name="theme_color">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-sun">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+              <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+            </svg>
+            <span>Claro</span>
+          </label>
+        </section>
+      </details>
+      <!-- FUENTE -->
+      <details open>
+        <summary>Fuente</summary>
+        <section>
+          <label class="btn">
+            <input type="radio" id="font_default" name="font" checked>
+            <span style="font-family: 'Font'">Predeterminada</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="font_system" name="font">
+            <span style="font-family: system-ui">Sistema</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="font_arial" name="font">
+            <span style="font-family: Arial">Arial</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="font_simple" name="font">
+            <span style="font-family: monospace">Sencilla</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="font_none" name="font">
+            <span style="font-family: auto">Ninguna</span>
+          </label>
+        </section>
+      </details>
+      <!-- ESPACIADO -->
+      <details open>
+        <summary>Espaciado</summary>
+        <section>
+          <label class="btn">
+            <input type="radio" id="spacing_compact" name="spacing">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M4 3h16" />
+              <path d="M4 9h16" />
+              <path d="M4 15h16" />
+              <path d="M4 21h16" />
+            </svg>
+            <span>Compacto</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="spacing_default" name="spacing" checked>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M4 20h16" />
+              <path d="M4 12h16" />
+              <path d="M4 4h16" />
+            </svg>
+            <span>Normal</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="spacing_comfortable" name="spacing">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M4 4h16" />
+              <path d="M4 20h16" />
+            </svg>
+            <span>Cómodo</span>
+          </label>
+        </section>
+      </details>
+      <!-- DENSIDAD DE INFORMACIÓN -->
+      <details open>
+        <summary>Densidad de información</summary>
+        <aside>
+          <label class="btn">
+            <input type="radio" id="density_compact" name="density">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+              <path d="M9 12l6 0" />
+            </svg>
+            <span>Minimo</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="density_default" name="density" checked>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+              <path d="M12 3a4.5 4.5 0 0 0 0 9a4.5 4.5 0 0 1 0 9" />
+              <circle cx="12" cy="7.5" r=".5" fill="currentColor" />
+              <circle cx="12" cy="16.5" r=".5" fill="currentColor" />
+            </svg>
+            <span>Normal</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="density_comfortable" name="density">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+              <path d="M9 12h6" />
+              <path d="M12 9v6" />
+            </svg>
+            <span>Completa</span>
+          </label>
+        </aside>
+      </details>
+      <!-- ESTILOS -->
+      <details open>
+        <summary>Estilo</summary>
+        <section>
+          <label class="btn">
+            <input type="checkbox" id="style_background" checked>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+              <path d="M9 12l2 2l4 -4" />
+            </svg>
+            <span>Fondo</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" id="style_simple" checked>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M9 12l2 2l4 -4" />
+            </svg>
+            <span>Color</span>
+          </label>
+          <hr>
+          <label class="btn">
+            <input type="radio" id="style_circle" name="style_rounded" checked>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+            </svg>
+            <span>Circular</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="style_square" name="style_rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M3 3m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
+            </svg>
+            <span>Lineal</span>
+          </label>
+          <label class="btn">
+            <input type="radio" id="style_rounded" name="style_rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+            </svg>
+            <span>Redondeado</span>
+          </label>
+        </section>
+      </details>
+    </section>
+  </dialog>
+</body>
+</html>
