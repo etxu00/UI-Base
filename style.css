@@ -7,11 +7,16 @@
 :root {
   --font: 'Font', Verdana, Geneva, Tahoma, sans-serif;
 
+  /* BOTONES */
+  --font-size-buttons: 14px;
+  --radius-buttons: 0;
+  --gap-buttons: .25lh;
+
   /*  ESPACIADO  */
   --padding: .5lh;
   --padding-buttons: 8px;
-  --position-status-indicator-x: 22px;
-  --position-status-indicator-y: 6px;
+  --position-status-indicator-x: 26px;
+  --position-status-indicator-y: 8px;
   --size-icon: 18px;
 }
 
@@ -90,19 +95,217 @@ body {
   }
 }
 
-button {
-  align-items: center;
-  display: flex;
-  padding: var(--padding-buttons);
-  gap: var(--gap-buttons, 5px);
+/* BOTONES */
+button:not(.min),
+summary:not(.min),
+.btn:not(.min),
+.button:not(.min) {
+  cursor: pointer;
+  gap: var(--gap-buttons, .25lh);
+}
 
-  &[data-shortcut] {
-    
-    &::after {
-      display: none;
-      content: attr(data-shortcut);
-    }
+button, summary, .btn, .button {
+  --color-red: #F44336;
+  --color-blue: #2196f3;
+  --color-green: #4caf50;
+  --color-yellow: #ffeb3b;
+
+  align-items: center;
+  background-color: transparent;
+  border-radius: var(--radius-buttons, 0);
+  border: none;
+  color: var(--color-text);
+  display: flex;
+  font-family: inherit;
+  justify-content: center;
+  line-height: 1;
+  outline: none;
+  padding: var(--padding-buttons, 0);
+  position: relative;
+  user-select: none;
+  width: fit-content;
+
+  /* ESTADOS DOM */
+  &:active:hover:focus {
+    color: var(--color-1, inherit);
+    background: rgba(var(--color-text-value), 0.25) !important;
   }
+
+  &:has(input:checked):hover {
+    color: var(--color-buttons, inherit);
+    background: var(--background-buttons, rgba(var(--color-text-value), 0.1));
+  }
+
+  &:has(input:checked):focus:hover {
+    color: var(--color-buttons, inherit);
+    background: var(--background-buttons, rgba(var(--color-text-value), 0.15));
+  }
+
+  &:is(:focus, :hover) {
+    color: var(--color-buttons, inherit);
+    background: var(--background-buttons, rgba(var(--color-text-value), 0.05));
+  }
+
+  &[disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* DATA-STATUS & DATA-COUNTER */
+  &[data-counter]:before,
+  &[data-status]:before {
+    --size: 6px;
+
+    border-radius: 3lh;
+    left: var(--position-status-indicator-x, 22px);
+    position: absolute;
+    top: var(--position-status-indicator-y, 6px);
+  }
+  
+  /* DATA-STATUS */
+  &[data-status]:not([data-counter]):before {
+    content: '';
+    height: var(--size);
+    width: var(--size);
+  }
+
+  &[data-status]:not([data-status="red"]):not([data-status="blue"]):not([data-status="green"]):not([data-status="yellow"]):before,
+  &[data-status=""]:not([data-status="red"]):not([data-status="blue"]):not([data-status="green"]):not([data-status="yellow"]):before {
+    background-color: var(--color-status, black);
+  }
+
+  &[data-status="red"]:before {
+    background-color: var(--color-status, var(--color-red));
+  }
+
+  &[data-status="blue"]:before {
+    background-color: var(--color-status, var(--color-blue));
+  }
+
+  &[data-status="green"]:before {
+    background-color: var(--color-status, var(--color-green));
+  }
+
+  &[data-status="yellow"]:before {
+    background-color: var(--color-status, var(--color-yellow));
+  }
+
+  &[data-status]:focus:before,
+  &[data-status]:hover:before {
+    outline-color: transparent;
+  }
+
+  /* DATA-COUNTER */
+  &[data-counter]:before {
+    color: white;
+    content: attr(data-counter);
+    font-size: xx-small;
+    height: auto;
+    padding: 0.25lh 0.5lh;
+    width: auto;
+  }
+
+  &[data-counter]:not([data-status="red"]):not([data-status="blue"]):not([data-status="green"]):not([data-status="yellow"]):before,
+  &[data-counter=""]:not([data-status="red"]):not([data-status="blue"]):not([data-status="green"]):not([data-status="yellow"]):before {
+    background-color: var(--color-status, black);
+  }
+
+  span {
+    font-size: var(--font-size-buttons, 14px);
+    white-space: nowrap;
+  }
+
+  /* DATA-SHORTCUT */
+  &[data-shortcut]:after {
+    content: attr(data-shortcut);
+  }
+
+  &:not(:hover)&[data-shortcut]:not(.min):not(.full):after {
+    display: none;
+  }
+
+  &[data-shortcut]:not(.min):not(.full):after {
+    background-color: rgba(0, 0, 0);
+    color: white;
+    left: 50%;
+    padding: 0.25lh 0.5lh;
+    position: absolute;
+    top: calc(100% + .25lh);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 1;
+  }
+}
+
+.full > button:not(.default),
+.full > summary:not(.default),
+.full > .btn:not(.default),
+.full > .button:not(.default),
+button.full,
+summary.full,
+.btn.full,
+.button.full {
+
+  &[data-shortcut]:after {
+    line-height: 0;
+    opacity: .75;
+  }
+}
+
+.min > button:not(.default),
+.min > summary:not(.default),
+.min > .btn:not(.default),
+.min > .button:not(.default),
+button.min,
+summary.min,
+.btn.min,
+.button.min {
+  gap: 0;
+
+  /* &[data-shortcut]:not(:hover), */
+  &:not(:hover)&[data-shortcut]:after,
+  &:not(:hover) span {
+    display: none;
+  }
+
+  /* DATA-SHORTCUT */
+  &[data-shortcut]:after {
+    color: white;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+    position: absolute;
+    top: calc(100% + 28px);
+    text-shadow: 0 0 0 black,
+                 1px 0 0 black,
+                 0 1px 0 black,
+                 1px 1px 0 black,
+                 -1px -1px 0 black,
+                 1px -1px 0 black,
+                 -1px 1px 0 black,
+                 -1px 0 0 black,
+                 0 -1px 0 black;
+    white-space: nowrap;
+  }
+
+  span {
+    background-color: rgba(0, 0, 0);
+    color: white;
+    left: 50%;
+    padding: 0.25lh 0.5lh;
+    position: absolute;
+    top: calc(100% + .25lh);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 1;
+  }
+}
+
+.btn.col,
+.button.col,
+.col > button:not(.default),
+.tiles > button:not(.default),
+button.col,
+summary.col {
+  flex-direction: column;
 }
 
 dialog {
