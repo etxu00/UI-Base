@@ -453,3 +453,81 @@ h1, h2, h3, h4, h5, h6, p {
     z-index: -1;
   }
 }
+
+/* DROPDOWN */
+details.dropdown {
+  position: relative;
+
+  [data-title]:before {
+    content: attr(data-title);
+    font-size: small;
+    opacity: 0.75;
+  }
+
+  section {
+    background-color: var(--background-color);
+
+    &:has(:not(section)) {
+        padding: var(--padding) 0;
+        position: relative;
+      }
+
+    &:has(section) {
+      position: relative;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid;
+    }
+
+    /* button */
+    & > * {
+      justify-content: flex-start;
+      width: 100%;
+
+      &:has(+ section) {
+        position: relative;
+
+        &:before {
+          --size: 16px;
+
+          border-right: 1px solid;
+          border-top: 1px solid;
+          content: '' !important;
+          display: block;
+          height: calc(var(--size-icon) / 3);
+          margin-left: auto;
+          opacity: 1 !important;
+          order: 3;
+          overflow: hidden;
+          transform: rotate(45deg);
+          width: calc(var(--size-icon) / 3);
+        }
+
+        section:hover,
+        &:hover + section {
+          display: block;
+        }
+      }
+    }
+
+    section {
+      border: 1px solid;
+      position: absolute;
+      right: 100%;
+      transform: translateY(-34px);
+      z-index: 1;
+
+      &:not(:hover) {
+        display: none;
+      }
+    }
+  }
+
+  summary + * {
+    border: 1px solid;
+    position: absolute;
+    right: 0;
+    top: 100%;
+  }
+}

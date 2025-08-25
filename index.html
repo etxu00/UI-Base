@@ -106,13 +106,10 @@
     <div class="icon">🎨</div>
     <span>Preferencias</span>
   </button>
-  <a class="btn" href="demo.html" target="_blank">
-    Demostración
-  </a>
+  <a class="btn" href="demo.html" target="_blank">Demostración</a>
   <a class="btn" href="https://github.com/etxu00/UI-Base" target="_blank" rel="noopener noreferrer">
     Ver en proyecto (GitHub)
   </a>
-
   <section>
     <style>
       pre {
@@ -278,7 +275,7 @@
                     <path d="M11 18v.01" />
                   </svg>
                   <span>Árbol</span>
-                  <input type="radio" name="display_mode" id="tree" checked>
+                  <input type="radio" name="display_mode" id="tree_2" checked>
                 </label>
                 <label class="btn">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -289,7 +286,7 @@
                     <path d="M14 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
                   </svg>
                   <span>Cuadrícula</span>
-                  <input type="radio" name="display_mode" id="grid">
+                  <input type="radio" name="display_mode" id="grid_2">
                 </label>
                 <label class="btn">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -302,7 +299,7 @@
                     <path d="M3 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
                   </svg>
                   <span>Detalles</span>
-                  <input type="radio" name="display_mode" id="grid">
+                  <input type="radio" name="display_mode" id="grid_2">
                 </label>
                 <label class="btn">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -311,7 +308,7 @@
                     <path d="M12 4l0 16" />
                   </svg>
                   <span>Columna</span>
-                  <input type="radio" name="display_mode" id="column">
+                  <input type="radio" name="display_mode" id="column_2">
                 </label>
                 <label class="btn">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -320,7 +317,7 @@
                     <path d="M4 12l16 0" />
                   </svg>
                   <span>Fila</span>
-                  <input type="radio" name="display_mode" id="row">
+                  <input type="radio" name="display_mode" id="row_2">
                 </label>
                 <label class="btn">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -330,9 +327,181 @@
                     <path d="M10 3v18" />
                   </svg>
                   <span>Tabla</span>
-                  <input type="radio" name="display_mode" id="table">
+                  <input type="radio" name="display_mode" id="table_2">
                 </label>
               </section>
+              <details class="dropdown">
+                <summary class="buttton min" title="Crea un nuevo registro">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                    <path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                    <path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  </svg>
+                  <span>Menú</span>
+                </summary>
+                <aside class="menu">
+                  <section data-title="Acciones">
+                    <button data-shortcut="Ctrl + 1"
+                      title="Muestra las opciones de preferencias de la interfaz"
+                      onclick="dialog_preferences.open = !dialog_preferences.open">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                        <path d="M4 6l8 0" />
+                        <path d="M16 6l4 0" />
+                        <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                        <path d="M4 12l2 0" />
+                        <path d="M10 12l10 0" />
+                        <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                        <path d="M4 18l11 0" />
+                        <path d="M19 18l1 0" />
+                      </svg>
+                      <span>Abrir preferencias</span>
+                    </button>
+                  </section>
+                  <section data-title="Visualización">
+                    <button data-shortcut="Alt + 2" title="Crea un nuevo registro">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 15l3 3l3 -3" />
+                        <path d="M7 6v12" />
+                        <path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4z" />
+                        <path d="M17 14l-3.5 6h7z" />
+                      </svg>
+                      <span>Ordenar</span>
+                    </button>
+                    <button data-shortcut="Alt + 2" title="Crea un nuevo registro">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 4h6v6h-6z" />
+                        <path d="M14 4h6v6h-6z" />
+                        <path d="M4 14h6v6h-6z" />
+                        <path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                      </svg>
+                      <span>Agrupar</span>
+                    </button>
+                    <button data-shortcut="Alt + 2" title="Crea un nuevo registro">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M9 6l11 0" />
+                        <path d="M9 12l11 0" />
+                        <path d="M9 18l11 0" />
+                        <path d="M5 6l0 .01" />
+                        <path d="M5 12l0 .01" />
+                        <path d="M5 18l0 .01" />
+                      </svg>
+                      <span>Ver</span>
+                    </button>
+                    <section data-title="Visualización">
+                      <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M9 6h11" />
+                          <path d="M12 12h8" />
+                          <path d="M15 18h5" />
+                          <path d="M5 6v.01" />
+                          <path d="M8 12v.01" />
+                          <path d="M11 18v.01" />
+                        </svg>
+                        <span>Árbol</span>
+                        <input type="radio" name="display_mode" id="tree" checked>
+                      </button>
+                      <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                          <path d="M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                          <path d="M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                          <path d="M14 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                        </svg>
+                        <span>Cuadrícula</span>
+                        <input type="radio" name="display_mode" id="grid">
+                      </button>
+                      <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M13 5h8" />
+                          <path d="M13 9h5" />
+                          <path d="M13 15h8" />
+                          <path d="M13 19h5" />
+                          <path d="M3 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                          <path d="M3 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                        </svg>
+                        <span>Detalles</span>
+                        <input type="radio" name="display_mode" id="grid">
+                      </button>
+                      <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+                          <path d="M12 4l0 16" />
+                        </svg>
+                        <span>Columna</span>
+                        <input type="radio" name="display_mode" id="column">
+                      </button>
+                      <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+                          <path d="M4 12l16 0" />
+                        </svg>
+                        <span>Fila</span>
+                        <input type="radio" name="display_mode" id="row">
+                      </button>
+                      <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14z" />
+                          <path d="M3 10h18" />
+                          <path d="M10 3v18" />
+                        </svg>
+                        <span>Tabla</span>
+                        <input type="radio" name="display_mode" id="table">
+                      </button>
+                    </section>
+                  </section>
+                  <section data-title="Otros">
+                    <button>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" />
+                      </svg>
+                      <span>Favoritos</span>
+                    </button>
+                    <button>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z" />
+                        <path d="M15 9h.01" />
+                      </svg>
+                      <span>Permisos</span>
+                    </button>
+                    <button>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M12 9h.01" />
+                        <path d="M11 12h1v4h1" />
+                        <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                      </svg>
+                      <span>Información</span>
+                    </button>
+                  </section>
+                  <section>
+                    <button>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 7l16 0" />
+                        <path d="M10 11l0 6" />
+                        <path d="M14 11l0 6" />
+                        <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                        <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                      </svg>
+                      <span>Eliminar</span>
+                    </button>
+                  </section>
+                </aside>
+              </details>
             </section>
           </td>
           <td>
@@ -1218,8 +1387,7 @@
       </tbody>
     </table>
   </section>
-  
-  <dialog id="dialog_preferences" open>
+  <dialog id="dialog_preferences">
     <style>
       dialog {
         left: 50dvw;
@@ -1286,7 +1454,7 @@
     </header>
     <section>
       <!-- TEMA -->
-      <details open>
+      <details>
         <summary>Tema</summary>
         <section>
           <label class="btn">
@@ -1324,7 +1492,7 @@
         </section>
       </details>
       <!-- FUENTE -->
-      <details open>
+      <details>
         <summary>Fuente</summary>
         <section>
           <label class="btn">
@@ -1350,7 +1518,7 @@
         </section>
       </details>
       <!-- ESPACIADO -->
-      <details open>
+      <details>
         <summary>Espaciado</summary>
         <section>
           <label class="btn">
@@ -1386,7 +1554,7 @@
         </section>
       </details>
       <!-- DENSIDAD DE INFORMACIÓN -->
-      <details open>
+      <details>
         <summary>Densidad de información</summary>
         <aside>
           <label class="btn">
@@ -1422,7 +1590,7 @@
         </aside>
       </details>
       <!-- ESTILOS -->
-      <details open>
+      <details>
         <summary>Estilo</summary>
         <section>
           <label class="btn">
