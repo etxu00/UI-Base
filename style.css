@@ -96,10 +96,7 @@ body {
 }
 
 /* BOTONES */
-button:not(.min),
-summary:not(.min),
-.btn:not(.min),
-.button:not(.min) {
+button:not(.min), summary:not(.min), .btn:not(.min), .button:not(.min) {
   cursor: pointer;
   gap: var(--gap-buttons, .25lh);
 }
@@ -220,7 +217,18 @@ button, summary, .btn, .button {
     content: attr(data-shortcut);
   }
 
-  &:not(:hover)&[data-shortcut]:not(.min):not(.full):after {
+  &[data-shortcut]:not(.min):not(.full):after {
+    white-space: nowrap;
+    z-index: 1;
+  }
+}
+
+:not(.full):not(.min) > button,
+:not(.full):not(.min) > summary,
+:not(.full):not(.min) > .btn,
+:not(.full):not(.min) > .button {
+
+  &:not(:hover)[data-shortcut]:not(.min):not(.full):after {
     display: none;
   }
 
@@ -245,6 +253,10 @@ button.full,
 summary.full,
 .btn.full,
 .button.full {
+
+  &[data-shortcut]:not(.col):after {
+    line-height: 1;
+  }
 
   &[data-shortcut]:after {
     line-height: 0;
@@ -273,7 +285,6 @@ summary.min,
     color: white;
     filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
     position: absolute;
-    top: calc(100% + 28px);
     text-shadow: 0 0 0 black,
                  1px 0 0 black,
                  0 1px 0 black,
@@ -283,7 +294,9 @@ summary.min,
                  -1px 1px 0 black,
                  -1px 0 0 black,
                  0 -1px 0 black;
+    top: calc(100% + 28px);
     white-space: nowrap;
+    z-index: 1;
   }
 
   span {
@@ -299,13 +312,20 @@ summary.min,
   }
 }
 
+
+.col > .btn,
+.col > .button,
+.col > button,
+.col > summary,
 .btn.col,
 .button.col,
-.col > button:not(.default),
-.tiles > button:not(.default),
 button.col,
 summary.col {
   flex-direction: column;
+
+  &[data-shortcut]:after {
+    line-height: 1;
+  }
 }
 
 dialog {
@@ -340,8 +360,10 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 /* LAYOUT BUTTONS (ACTIONS) */
+.menu,
+.tiles,
 .toolbar {
-  display: flex;
+  gap: var(--padding);
 }
 
 .menu {
@@ -349,10 +371,12 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .tiles {
-
   align-items: center;
   display: grid;
-  gap: var(--gap-buttons, .25lh);
   grid-template-columns: repeat(var(--column-grid, 3), 1fr);
   justify-items: center;
+}
+
+.toolbar {
+  display: flex;
 }
