@@ -148,6 +148,7 @@ button, summary, .btn, .button {
   outline: none;
   padding: var(--padding-buttons, 0);
   position: relative;
+  text-decoration: none;
   user-select: none;
   width: fit-content;
 
