@@ -8,6 +8,7 @@
 - Variantes de botones
 - Disposición para lista de botones (menu, mosaico, barra)
 - Lista de opciones
+- Estilos para botones al hacer hover
 
 ## Cambios
 - Se definio el tema del sistema como tema por defecto.
