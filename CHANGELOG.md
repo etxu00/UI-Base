@@ -6,6 +6,7 @@
 - Espaciado de de elementos de la UI (compacto, normal y cómodo)
 - Densidad de información (compacta, normal y cómoda)
 - Variantes de botones
+- Disposición para lista de botones (menu, mosaico, barra)
 
 ## Cambios
 - Se definio el tema del sistema como tema por defecto.

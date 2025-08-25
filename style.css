@@ -338,3 +338,21 @@ h1, h2, h3, h4, h5, h6, p {
     --color-text-value: 230, 237, 243;
   }
 }
+
+/* LAYOUT BUTTONS (ACTIONS) */
+.toolbar {
+  display: flex;
+}
+
+.menu {
+  display: block;
+}
+
+.tiles {
+
+  align-items: center;
+  display: grid;
+  gap: var(--gap-buttons, .25lh);
+  grid-template-columns: repeat(var(--column-grid, 3), 1fr);
+  justify-items: center;
+}
