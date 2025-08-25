@@ -1227,6 +1227,21 @@
         transform: translate(-50%, -50%);
         width: 400px;
 
+        label {
+          position: relative;
+        }
+        
+        label:has(input:checked) span:before {
+          background-color: var(--color-1);
+          border-radius: 1lh;
+          content: '';
+          height: 100%;
+          left: -5px;
+          position: absolute;
+          top: 0;
+          width: 4px;
+        }
+
         header {
           align-items: center;
           display: flex;
@@ -1335,7 +1350,7 @@
       <details open>
         <summary>Espaciado</summary>
         <section>
-          <label>
+          <label class="btn">
             <input type="radio" id="spacing_compact" name="spacing">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -1346,7 +1361,7 @@
             </svg>
             <span>Compacto</span>
           </label>
-          <label>
+          <label class="btn">
             <input type="radio" id="spacing_default" name="spacing" checked>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -1356,7 +1371,7 @@
             </svg>
             <span>Normal</span>
           </label>
-          <label>
+          <label class="btn">
             <input type="radio" id="spacing_comfortable" name="spacing">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -1371,7 +1386,7 @@
       <details open>
         <summary>Densidad de información</summary>
         <aside>
-          <label>
+          <label class="btn">
             <input type="radio" id="density_compact" name="density">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -1380,7 +1395,7 @@
             </svg>
             <span>Minimo</span>
           </label>
-          <label>
+          <label class="btn">
             <input type="radio" id="density_default" name="density" checked>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -1391,7 +1406,7 @@
             </svg>
             <span>Normal</span>
           </label>
-          <label>
+          <label class="btn">
             <input type="radio" id="density_comfortable" name="density">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
