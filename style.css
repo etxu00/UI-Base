@@ -370,7 +370,12 @@ h1, h2, h3, h4, h5, h6, p {
   display: block;
 }
 
-.tiles {
+.tiles > * {
+  width: 100%;
+}
+
+.tiles,
+.tiles .options {
   align-items: center;
   display: grid;
   grid-template-columns: repeat(var(--column-grid, 3), 1fr);
@@ -379,4 +384,42 @@ h1, h2, h3, h4, h5, h6, p {
 
 .toolbar {
   display: flex;
+
+  .options {
+    display: flex;
+  }
+}
+
+.options {
+  border: 1px solid transparent;
+  width: fit-content;
+
+  &:hover {
+    border-radius: var(--radius-buttons, 0);
+    border-color: var(--color-text, transparent);
+
+    &:has(input:checked) input {
+      background: var(--background-buttons, rgba(var(--color-text-value), 0.05));
+    }
+  }
+
+  & > * {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  &:not(:hover) {
+    :is(button, .btn, .buttons) {
+
+      &:has(input:not(:checked)) {
+        display: none;
+      }
+    }
+  }
+
+  input {
+    opacity: 0;
+    position: absolute;
+    z-index: -1;
+  }
 }
