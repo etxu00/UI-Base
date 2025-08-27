@@ -91,7 +91,7 @@ body {
 
   /* REDONDEO */
   &:has(#style_circle:checked) {
-    --radius-buttons: 3lh;
+    --radius-buttons: 1.5lh;
   }
 
   &:has(#style_square:checked) {
@@ -415,6 +415,7 @@ h1, h2, h3, h4, h5, h6, p {
 .toolbar {
   display: flex;
 
+  section,
   .options {
     display: flex;
   }
@@ -455,6 +456,9 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 /* DROPDOWN */
+.dropdown {
+}
+
 details.dropdown {
   position: relative;
 
