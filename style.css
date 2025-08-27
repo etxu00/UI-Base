@@ -457,66 +457,81 @@ h1, h2, h3, h4, h5, h6, p {
 
 /* DROPDOWN */
 .dropdown {
-}
+  background-color: var(--background-color);
+  border-radius: var(--radius-buttons, 0);
+  box-shadow: 0 2px 10px black;
+  max-width: 100%;
+  width: 360px;
 
-details.dropdown {
-  position: relative;
+  [data-shortcut]:after {
+    content: attr(data-shortcut);
+    display: block !important;
+    position: static !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+    transform: none !important;
+    opacity: 0.5 !important;
+    color: var(--color-text) !important;
+  }
 
   [data-title]:before {
     content: attr(data-title);
     font-size: small;
-    opacity: 0.75;
+    opacity: 0.5;
+    padding: var(--padding-buttons, 0);
+    padding-bottom: 0;
+    display: block;
+  }
+
+  button, summary, .btn, .button {
+    justify-content: space-between;
+    width: 100%;
+
+    &:not(:has(svg)) span {
+      margin-left: calc(var(--padding) * 3);
+      transform: translateX(var(--size-icon), 0);
+    }
+
+    &:has(+ section):before {
+      --size-arrow: calc(var(--size-icon) / 3);
+
+      border-right: 1px solid;
+      border-top: 1px solid;
+      content: '' !important;
+      display: block;
+      height: var(--size-arrow);
+      margin-left: 0;
+      order: 3;
+      transform: rotate(45deg);
+      width: var(--size-arrow);
+    }
+
+    &:has(+ .submenu) {
+      position: relative;
+    }
   }
 
   section {
-    background-color: var(--background-color);
+    --border: 1px solid rgba(var(--color-text-value), 0.25);
 
-    &:has(:not(section)) {
-        padding: var(--padding) 0;
-        position: relative;
-      }
+    border-bottom: var(--border);
+    border-top: var(--border);
+    position: relative;
 
-    &:has(section) {
-      position: relative;
+    & + section {
+      border-top: none;
     }
 
-    &:not(:last-child) {
-      border-bottom: 1px solid;
+    &:hover .submenu {
+      display: block !important;
     }
 
-    /* button */
-    & > * {
-      justify-content: flex-start;
-      width: 100%;
-
-      &:has(+ section) {
-        position: relative;
-
-        &:before {
-          --size: 16px;
-
-          border-right: 1px solid;
-          border-top: 1px solid;
-          content: '' !important;
-          display: block;
-          height: calc(var(--size-icon) / 3);
-          margin-left: auto;
-          opacity: 1 !important;
-          order: 3;
-          overflow: hidden;
-          transform: rotate(45deg);
-          width: calc(var(--size-icon) / 3);
-        }
-
-        section:hover,
-        &:hover + section {
-          display: block;
-        }
-      }
-    }
-
-    section {
-      border: 1px solid;
+    .submenu { /* TODO: Agrupar visualización con .dropdown  */
+      background-color: var(--background-color);
+      border-radius: var(--radius-buttons, 0);
+      border: none !important;
+      box-shadow: 0 2px 10px black;
       position: absolute;
       right: 100%;
       transform: translateY(-34px);
@@ -528,10 +543,7 @@ details.dropdown {
     }
   }
 
-  summary + * {
-    border: 1px solid;
-    position: absolute;
-    right: 0;
-    top: 100%;
+  span {
+    margin-right: auto;
   }
 }

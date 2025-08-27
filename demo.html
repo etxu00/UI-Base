@@ -371,22 +371,60 @@
         </svg>
         <span>Buscar</span>
       </button>
-      <button data-shortcut="F5">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-          <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747"></path>
-          <path d="M20 4v5h-5"></path>
-        </svg>
-        <span>Actualizar</span>
-      </button>
-      <button>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-          <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z">
-          </path>
-        </svg>
-        <span>Favoritos</span>
-      </button>
+      <section data-title="Acciones temporales">
+        <button data-shortcut="Ctrl + F">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M7 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+            <path d="M7 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+            <path d="M17 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+            <path d="M7 8l0 8" />
+            <path d="M7 8a4 4 0 0 0 4 4h4" />
+          </svg>
+          <span>Versiones</span>
+        </button>
+        <button data-shortcut="Ctrl + F">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+            <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+            <path d="M3 12h6" />
+            <path d="M15 12h6" />
+          </svg>
+          <span>Pokemon</span>
+        </button>
+        <button data-shortcut="Ctrl + F">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path d="M6 21l15 -15l-3 -3l-15 15l3 3" />
+            <path d="M15 6l3 3" />
+            <path d="M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" />
+            <path d="M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" />
+          </svg>
+          <span>Magia</span>
+        </button>
+      </section>
+      <section data-title="Elementos">
+        <button data-shortcut="F5">
+          <span>Hacer vainas</span>
+        </button>
+        <button data-shortcut="F5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747"></path>
+            <path d="M20 4v5h-5"></path>
+          </svg>
+          <span>Actualizar</span>
+        </button>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z">
+            </path>
+          </svg>
+          <span>Favoritos</span>
+        </button>
+      </section>
       <section>
         <button data-shortcut="Ctrl + G">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -409,50 +447,52 @@
           <span>Ordenar</span>
         </button>
       </section>
-      <button>
-        <span>Mostrar</span>
-      </button>
       <section>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="nombre" checked>
-          <span>Nombre</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="usuario" checked>
-          <span>Usuario</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="perfil" checked>
-          <span>Perfil</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="correo" checked>
-          <span>Correo</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="usuario_creacion" checked>
-          <span>Usuario creación</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="etiquetas" checked>
-          <span>Etiquetas</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="creado" checked>
-          <span>Creado</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="fecha_creacion" checked>
-          <span>Fecha de creación</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="estatus" checked>
-          <span>Estatus</span>
-        </label>
-        <label class="btn">
-          <input type="checkbox" name="table_column" value="estado" checked>
-          <span>Estado</span>
-        </label>
+        <button>
+          <span>Mostrar en tabla</span>
+        </button>
+        <section data-title="Acciones temporales" class="submenu">
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="nombre" checked>
+            <span>Nombre</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="usuario" checked>
+            <span>Usuario</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="perfil" checked>
+            <span>Perfil</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="correo" checked>
+            <span>Correo</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="usuario_creacion" checked>
+            <span>Usuario creación</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="etiquetas" checked>
+            <span>Etiquetas</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="creado" checked>
+            <span>Creado</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="fecha_creacion" checked>
+            <span>Fecha de creación</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="estatus" checked>
+            <span>Estatus</span>
+          </label>
+          <label class="btn">
+            <input type="checkbox" name="table_column" value="estado" checked>
+            <span>Estado</span>
+          </label>
+        </section>
       </section>
       <button data-shortcut="Alt + Enter">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
