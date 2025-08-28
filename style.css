@@ -246,17 +246,12 @@ button, summary, .btn, .button {
   &[data-shortcut]:after {
     content: attr(data-shortcut);
   }
-
-  &[data-shortcut]:not(.min):not(.full):after {
-    white-space: nowrap;
-    z-index: 1;
-  }
 }
 
-:not(.full):not(.min) > button,
-:not(.full):not(.min) > summary,
-:not(.full):not(.min) > .btn,
-:not(.full):not(.min) > .button {
+:not(.full) > button,
+:not(.full) > summary,
+:not(.full) > .btn,
+:not(.full) > .button {
 
   &:not(:hover)[data-shortcut]:not(.min):not(.full):after {
     display: none;
@@ -284,10 +279,6 @@ summary.full,
 .btn.full,
 .button.full {
 
-  &[data-shortcut]:not(.col):after {
-    line-height: 1;
-  }
-
   &[data-shortcut]:after {
     line-height: 0;
     opacity: .75;
@@ -295,7 +286,7 @@ summary.full,
 }
 
 .min > button:not(.default),
-.min > summary:not(.default),
+.min > details summary:not(.default),
 .min > .btn:not(.default),
 .min > .button:not(.default),
 button.min,
@@ -304,7 +295,6 @@ summary.min,
 .button.min {
   gap: 0;
 
-  /* &[data-shortcut]:not(:hover), */
   &:not(:hover)&[data-shortcut]:after,
   &:not(:hover) span {
     display: none;
@@ -315,15 +305,15 @@ summary.min,
     color: white;
     filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
     position: absolute;
-    text-shadow: 0 0 0 black,
-                 1px 0 0 black,
-                 0 1px 0 black,
-                 1px 1px 0 black,
+    text-shadow: 0     0   0 black,
+                 1px   0   0 black,
+                 0     1px 0 black,
+                 1px   1px 0 black,
                  -1px -1px 0 black,
-                 1px -1px 0 black,
-                 -1px 1px 0 black,
-                 -1px 0 0 black,
-                 0 -1px 0 black;
+                 1px  -1px 0 black,
+                 -1px  1px 0 black,
+                 -1px  0   0 black,
+                 0    -1px 0 black;
     top: calc(100% + 28px);
     white-space: nowrap;
     z-index: 1;
@@ -341,7 +331,6 @@ summary.min,
     z-index: 1;
   }
 }
-
 
 .col > .btn,
 .col > .button,
@@ -414,11 +403,6 @@ h1, h2, h3, h4, h5, h6, p {
 
 .toolbar {
   display: flex;
-
-  section,
-  .options {
-    display: flex;
-  }
 }
 
 .options {
@@ -456,32 +440,37 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 /* DROPDOWN */
+.dropdown .submenu,
 .dropdown {
   background-color: var(--background-color);
   border-radius: var(--radius-buttons, 0);
-  box-shadow: 0 2px 10px black;
+  box-shadow: 0 0px 5px 0px rgba(0, 0, 0, .75);
+}
+
+.dropdown {
   max-width: 100%;
+  min-width: 360px;
   width: 360px;
 
   [data-shortcut]:after {
+    background-color: transparent !important;
+    color: var(--color-text) !important;
     content: attr(data-shortcut);
     display: block !important;
-    position: static !important;
     line-height: 1 !important;
-    padding: 0 !important;
-    background-color: transparent !important;
-    transform: none !important;
     opacity: 0.5 !important;
-    color: var(--color-text) !important;
+    padding: 0 !important;
+    position: static !important;
+    transform: none !important;
   }
 
   [data-title]:before {
     content: attr(data-title);
+    display: block;
     font-size: small;
     opacity: 0.5;
-    padding: var(--padding-buttons, 0);
     padding-bottom: 0;
-    display: block;
+    padding: var(--padding-buttons, 0);
   }
 
   button, summary, .btn, .button {
@@ -493,7 +482,8 @@ h1, h2, h3, h4, h5, h6, p {
       transform: translateX(var(--size-icon), 0);
     }
 
-    &:has(+ section):before {
+    /* Simbolo de ▷ */
+    &:has(+ .submenu):before {
       --size-arrow: calc(var(--size-icon) / 3);
 
       border-right: 1px solid;
@@ -512,26 +502,21 @@ h1, h2, h3, h4, h5, h6, p {
     }
   }
 
-  section {
+  section:not(.submenu) {
     --border: 1px solid rgba(var(--color-text-value), 0.25);
 
     border-bottom: var(--border);
-    border-top: var(--border);
     position: relative;
-
-    & + section {
-      border-top: none;
+    
+    &:first-of-type {
+      border-top: var(--border);
     }
 
     &:hover .submenu {
       display: block !important;
     }
 
-    .submenu { /* TODO: Agrupar visualización con .dropdown  */
-      background-color: var(--background-color);
-      border-radius: var(--radius-buttons, 0);
-      border: none !important;
-      box-shadow: 0 2px 10px black;
+    .submenu {
       position: absolute;
       right: 100%;
       transform: translateY(-34px);
@@ -545,5 +530,16 @@ h1, h2, h3, h4, h5, h6, p {
 
   span {
     margin-right: auto;
+  }
+}
+
+details:has(.dropdown) {
+  position: relative;
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1;
   }
 }
