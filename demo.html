@@ -244,7 +244,8 @@
         </svg>
         <span>Preferencias</span>
       </button>
-      <button class="default on" data-shortcut="Ctrl + Enter">
+      <button class="default on" data-shortcut="Ctrl + Enter"
+        onclick="dialog_forms.show()">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path d="M12 5l0 14" />
@@ -1160,6 +1161,16 @@
 
         :is(&:has([value="float"]:checked), &.float) {
 
+          fieldset {
+            padding: 0;
+            margin: 0;
+            border: none;
+
+            legend {
+              display: none;
+            }
+          }
+          
           label {
             display: grid;
             grid-template-columns: 1fr;
@@ -1259,7 +1270,7 @@
           <span>En bloque</span>
         </label>
         <label class="btn min">
-          <input type="radio" name="layout_form" value="float" hidden>
+          <input type="radio" name="layout_form" value="float" hidden checked>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
             <path d="M8 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" />
@@ -1268,7 +1279,7 @@
           <span>Flotante</span>
         </label>
         <label class="btn min">
-          <input type="radio" name="layout_form" value="simple" hidden checked>
+          <input type="radio" name="layout_form" value="simple" hidden>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
             <path d="M20 4l0 16" />
@@ -1277,7 +1288,7 @@
           <span>Simple</span>
         </label>
         <button class="min" type="button" title="Cerrar preferencias" data-shortcut="Esc"
-          onclick="dialog_preferences.close()">
+          onclick="dialog_forms.close()">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
             <path d="M18 6l-12 12" />
