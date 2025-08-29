@@ -10,6 +10,7 @@
 - Lista de opciones
 - Estilos para botones al hacer hover
 - Se agrego una página para demostración de avances
+- Visualización: Dropdown
 
 ## Cambios
 - Se definio el tema del sistema como tema por defecto.
