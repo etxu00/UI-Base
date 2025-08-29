@@ -143,9 +143,9 @@
         margin: 0;
       }
 
-      input {
+      /* input {
         display: none;
-      }
+      } */
 
       section {
         display: grid;
@@ -433,7 +433,9 @@
     <table>
       <thead>
         <tr>
-          <th scope="col"><input type="checkbox"></th>
+          <th scope="col">
+            <input type="checkbox" id="select_all_rows" name="select_all_rows">
+          </th>
           <th scope="col">Icono</th>
           <th scope="col">Nombre</th>
           <th scope="col">Usuario</th>
@@ -1058,6 +1060,263 @@
       </details>
     </section>
   </dialog>
+  <dialog id="dialog_forms" open>
+    <style>
+      fieldset,
+      form {
+        --min-width: 40%;
+
+        display: grid;
+        gap: calc(var(--padding) * 1);
+
+        label {
+          display: grid;
+          gap: calc(var(--padding) * 2);
+
+          &:not(.block) {
+            grid-template-columns: auto 1fr;
+          }
+        }
+
+        div {
+          display: grid;
+          gap: calc(var(--padding) * 1);
+          width: 100%;
+        }
+
+        input {
+          width: 100%;
+        }
+
+        :is(&:has([value="block"]:checked), &.block) {
+
+          div {
+            display: flex;
+
+            span {
+              font-size: small;
+            }
+          }
+
+          fieldset {
+            border: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+
+            label {
+              flex-direction: column-reverse;
+            }
+          }
+
+          label, select {
+            width: 100%;
+          }
+
+          label {
+            align-items: start;
+            flex-direction: column;
+            display: flex;
+            gap: 0;
+          }
+        }
+
+        :is(&:has([value="inline"]:checked), &.inline) {
+
+          fieldset {
+            border: none;
+            display: grid;
+            grid-template-columns: minmax(var(--min-width), auto) 1fr;
+            margin: 0;
+            padding: 0;
+
+            label {
+              display: flex;
+              gap: 0;
+              flex-direction: column-reverse;
+            }
+          }
+
+          legend {
+            grid-area: 1 / 1;
+            position: absolute;
+          }
+
+          div {
+            grid-area: 2 / 3;
+            display: flex;
+            align-items: start;
+
+            span {
+              font-size: small;
+            }
+          }
+
+          label {
+            grid-template-columns: minmax(var(--min-width), auto) 1fr;
+            align-items: center;
+          }
+        }
+
+        :is(&:has([value="float"]:checked), &.float) {
+
+          label {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr;
+
+            span {
+              font-size: small;
+              grid-column: 1 / -1;
+              grid-row: 1 / 2;
+              z-index: 2;
+              padding: calc(var(--padding) / 2);
+              filter: invert(1);
+            }
+
+            input,
+            select {
+              grid-column: 1 / -1;
+              grid-row: 1 / -1;
+              z-index: 1;
+              padding-top: 1.5lh;
+            }
+          }
+        }
+
+        :is(&:has([value="simple"]:checked), &.simple) {
+          label {
+            align-items: center;
+            gap: .5rem;
+            grid-template-columns: auto 1fr;
+    
+            &:has(input:focus) span,
+            &:has(input:not(:placeholder-shown)) span {
+              grid-column: 2 / 3;
+              transform: scale3d(0.75, 0.75, 1);
+    
+              &:before {
+                content: '~';
+                margin: 0 .5rem 0 0;
+              }
+            }
+    
+            input {
+              field-sizing: content;
+              grid-column: 1 / 2;
+              grid-row: 1 / 2;
+    
+              &:placeholder-shown:not(:focus),
+              &:not(:placeholder-shown):not(:focus) {
+                /* background-color: transparent; */
+                /* border-color: transparent; */
+                padding: 0;
+              }
+              
+              &:placeholder-shown {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+              }
+            }
+            
+            span {
+              grid-column: 1 / 2;
+              grid-row: 1 / 2;
+              transform-origin: center left;
+              z-index: 1;
+            }
+          }
+        }
+      }
+    </style>
+    <form class="">
+      <header>
+        <h7 style="margin-right: auto">Usuario</h7>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="default" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+          </svg>
+          <span>Predeterminado</span>
+        </label>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="inline" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+            <path d="M12 4l0 16" />
+          </svg>
+          <span>En línea</span>
+        </label>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="block" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+            <path d="M4 12l16 0" />
+          </svg>
+          <span>En bloque</span>
+        </label>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="float" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M8 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" />
+            <path d="M16 16v2a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h2" />
+          </svg>
+          <span>Flotante</span>
+        </label>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="simple" hidden checked>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M20 4l0 16" />
+            <path d="M4 9m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" />
+          </svg>
+          <span>Simple</span>
+        </label>
+        <button class="min" type="button" title="Cerrar preferencias" data-shortcut="Esc"
+          onclick="dialog_preferences.close()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M18 6l-12 12" />
+            <path d="M6 6l12 12" />
+          </svg>
+          <span>Cerrar</span>
+        </button>
+      </header>
+      <section>
+        <label>
+          <span>Nombre</span>
+          <input type="text"  autocomplete="off" id="name" name="name" value="Nombre">
+        </label>
+        <fieldset>
+          <legend>Apellidos</legend>
+          <div>
+            <label>
+              <span>Primer apellido</span>
+              <input type="text"  autocomplete="off" id="first_last_name" name="first_last_name">
+            </label>
+            <label>
+              <span>Segundo apellido</span>
+              <input type="text"  autocomplete="off" id="second_last_name" name="second_last_name">
+            </label>
+          </div>
+        </fieldset>
+        <label>
+          <span>Correo electrónico</span>
+          <input type="email" autocomplete="off"  id="email" name="email">
+        </label>
+        <label>
+          <span>Perfil</span>
+          <select id="profile" name="profile">
+            <option>Selecciona una opción...</option>
+          </select>
+        </label>
+      </section>
+    </form>
+  </dialog>
   <script>
     const templateItems = `
       <tr>
@@ -1133,7 +1392,7 @@
       </tr>
     `
     const $container = document.querySelector('tbody')
-    const numItems = 20
+    const numItems = 0
     for (let i = 0; i < numItems; i++) {
       $container.insertAdjacentHTML('beforeend', templateItems)
     }
