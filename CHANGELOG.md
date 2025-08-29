@@ -11,6 +11,7 @@
 - Estilos para botones al hacer hover
 - Se agrego una página para demostración de avances
 - Visualización: Dropdown
+- Visualización: Toolbar
 
 ## Cambios
 - Se definio el tema del sistema como tema por defecto.
@@ -18,3 +19,6 @@
 - Ajuste en el tamaño de los iconos <svg> ajustado al "Espaciado".
 - Ajustes a iconos y estilos del <dialog>.
 - Corrección de estilos para <dialog> y estilos generales en los input:checked.
+- Se agregaron estilos para los <details> dentro de un <dialog>
+- Se corrigieron estilos para los botones dentro de un <dialog>
+- Se modifico el maquetado de las etiquetas
