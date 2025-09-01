@@ -601,11 +601,6 @@ details {
         margin: 3px 8px;
         transform: rotate(135deg);
       }
-
-      summary,
-      summary + * {
-        background-color: rgba(var(--color-text-value), 0.05);
-      }
     }
 
     summary {
@@ -623,10 +618,6 @@ details {
         transform: rotate(45deg);
         width: var(--size-arrow);
       }
-
-      & + * {
-        padding-left: calc(var(--padding-buttons, 0) * 3);
-      }
     }
   }
 }
@@ -636,4 +627,52 @@ details {
   display: inline-block;
   padding: calc(var(--padding-buttons, 0) / 2) var(--padding-buttons, 0);
   border: 1px solid rgba(var(--color-text-value), .25) !important;
+}
+
+/* FORMULARIOS */
+:is(form.inline, form:has([value="inline"]:checked)) {
+  label:has(:is(input, select, textarea)) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+:is(form.block, form:has([value="block"]:checked)) {
+  
+  label:not(.btn) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    padding: 0 var(--padding);
+    gap: 0;
+  }
+
+  :is(input, select, textarea) {
+    margin: 0 calc(var(--padding) * -1);
+    width: calc(100% + (var(--padding) * 2));
+  }
+}
+
+form {
+  fieldset,
+  label:has(:is(input, select, textarea)) {
+    align-items: center;
+    display: grid;
+    gap: var(--padding);
+    grid-template-rows: auto ;
+  }
+  
+  :is(input, select, textarea) {
+    background-color: rgba(var(--color-text-value), 0.05);
+    border: 1px solid transparent;
+    border-radius: var(--radius-buttons, 0);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: inherit;
+    outline: 1px solid transparent;
+    padding: var(--padding-buttons, 0);
+    width: 100%;
+  
+    &:is(:focus, :hover) {
+      border-color: var(--color-1)
+    }
+  }
 }
