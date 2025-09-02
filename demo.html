@@ -117,6 +117,16 @@
       transform: translate(-50%, -50%);
       width: 400px;
 
+      footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+
+        .on {
+          order: 1;
+        }
+      }
+
       label {
         position: relative;
       }
@@ -142,12 +152,6 @@
         width: 100%;
         margin: 0;
       }
-
-      /* summary {
-        width: 100% !important;
-        display: block !important;
-        border-radius: 0 !important;
-      } */
     }
 
     .on {
@@ -1053,194 +1057,6 @@
     </section>
   </dialog>
   <dialog id="dialog_forms" open>
-    <!--
-    <style>
-      fieldset,
-      form {
-        --min-width: 40%;
-
-        display: grid;
-        gap: calc(var(--padding) * 1);
-
-        label {
-          display: grid;
-          gap: calc(var(--padding) * 2);
-
-          &:not(.block) {
-            grid-template-columns: auto 1fr;
-          }
-        }
-
-        div {
-          display: grid;
-          gap: calc(var(--padding) * 1);
-          width: 100%;
-        }
-
-        :is(input, select) {
-          background-color: rgba(var(--color-text-value), .1);
-          border-radius: var(--radius-buttons);
-          border: none;
-          padding: var(--padding);
-          color: var(--color-text);
-          width: 100%;
-
-          &:focus {
-            outline: 1px solid var(--color-1);
-          }
-        }
-
-        :is(&:has([value="block"]:checked), &.block) {
-
-          div {
-            display: flex;
-
-            span {
-              font-size: small;
-            }
-          }
-
-          fieldset {
-            border: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
-
-            label {
-              flex-direction: column-reverse;
-            }
-          }
-
-          label, select {
-            width: 100%;
-          }
-
-          label {
-            align-items: start;
-            flex-direction: column;
-            display: flex;
-            gap: 0;
-          }
-        }
-
-        :is(&:has([value="inline"]:checked), &.inline) {
-
-          fieldset {
-            border: none;
-            display: grid;
-            grid-template-columns: minmax(var(--min-width), auto) 1fr;
-            margin: 0;
-            padding: 0;
-
-            label {
-              display: flex;
-              gap: 0;
-              flex-direction: column-reverse;
-            }
-          }
-
-          legend {
-            grid-area: 1 / 1;
-            position: absolute;
-          }
-
-          div {
-            grid-area: 2 / 3;
-            display: flex;
-            align-items: start;
-
-            span {
-              font-size: small;
-            }
-          }
-
-          label {
-            grid-template-columns: minmax(var(--min-width), auto) 1fr;
-            align-items: center;
-          }
-        }
-
-        :is(&:has([value="float"]:checked), &.float) {
-
-          fieldset {
-            padding: 0;
-            margin: 0;
-            border: none;
-
-            legend {
-              display: none;
-            }
-          }
-          
-          label {
-            display: grid;
-            grid-template-columns: 1fr;
-            grid-template-rows: auto 1fr;
-
-            span {
-              font-size: small;
-              grid-column: 1 / -1;
-              grid-row: 1 / 2;
-              z-index: 2;
-              padding: calc(var(--padding) / 2);
-            }
-
-            input,
-            select {
-              grid-column: 1 / -1;
-              grid-row: 1 / -1;
-              z-index: 1;
-              padding-top: 1.5lh;
-            }
-          }
-        }
-
-        :is(&:has([value="simple"]:checked), &.simple) {
-          label {
-            align-items: center;
-            gap: .5rem;
-            grid-template-columns: auto 1fr;
-    
-            &:has(input:focus) span,
-            &:has(input:not(:placeholder-shown)) span {
-              grid-column: 2 / 3;
-              transform: scale3d(0.75, 0.75, 1);
-    
-              &:before {
-                content: '~';
-                margin: 0 .5rem 0 0;
-              }
-            }
-    
-            input {
-              field-sizing: content;
-              grid-column: 1 / 2;
-              grid-row: 1 / 2;
-    
-              &:placeholder-shown:not(:focus),
-              &:not(:placeholder-shown):not(:focus) {
-                /* background-color: transparent; */
-                /* border-color: transparent; */
-                padding: 0;
-              }
-              
-              &:placeholder-shown {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-              }
-            }
-            
-            span {
-              grid-column: 1 / 2;
-              grid-row: 1 / 2;
-              transform-origin: center left;
-              z-index: 1;
-            }
-          }
-        }
-      }
-    </style>
-    -->
     <form>
       <header>
         <h7 style="margin-right: auto">Usuario</h7>
@@ -1253,7 +1069,7 @@
           <span>Predeterminado</span>
         </label>
         <label class="btn min">
-          <input type="radio" name="layout_form" value="inline" hidden>
+          <input type="radio" name="layout_form" value="inline" hidden checked>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
             <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
@@ -1262,7 +1078,7 @@
           <span>En línea</span>
         </label>
         <label class="btn min">
-          <input type="radio" name="layout_form" value="block" hidden checked>
+          <input type="radio" name="layout_form" value="block" hidden>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
             <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
@@ -1298,173 +1114,146 @@
           <span>Cerrar</span>
         </button>
       </header>
-      <section class="xx">
-        <style>
-          .tab {
-            display: none;
-          }
-
-          *:has([value="tab_1"]:checked) [value="tab_1"] {
-            display: block;
-          }
-        </style>
-        <div class="toolbar">
-          <label class="btn">
-            <input type="radio" name="tab_form" value="tab_1" checked>
-            <span>General</span>
-          </label>
-          <label class="btn">
-            <input type="radio" name="tab_form" value="tab_2">
-            <span>Actividad</span>
-          </label>
-        </div>
-        <section class="tab" value="tab_1">
-          <details open>
-            <summary>General</summary>
-            <section>
+      <section>
+        <details>
+          <summary>General</summary>
+          <section>
+            <label>
+              <span>Usuario</span>
+              <input type="text" autocomplete="off" id="name" name="name" value="Nombre">
+            </label>
+            <label>
+              <span>Correo electrónico</span>
+              <input type="email" autocomplete="off" id="email" name="email">
+            </label>
+            <label>
+              <span>Perfil</span>
+              <select id="profile" name="profile">
+                <option>Selecciona una opción...</option>
+                <optgroup label="Administración">
+                  <option>Root</option>
+                  <option>Admin</option>
+                </optgroup>
+                <optgroup label="Acciones">
+                  <option>Perfil 1</option>
+                  <option>Perfil 3</option>
+                  <option>Perfil 2</option>
+                </optgroup>
+                <option value="new">➕ Nuevo...</option>
+              </select>
+            </label>
+            <style>
+              form:has(option[value="new"]:selected) [data-show] {
+                display: block !important;
+              }
+            </style>
+            <div data-show hidden>
               <label>
-                <span>Usuario</span>
+                <span>Nombre del perfil</span>
                 <input type="text" autocomplete="off" id="name" name="name" value="Nombre">
               </label>
               <label>
-                <span>Correo electrónico</span>
-                <input type="email" autocomplete="off" id="email" name="email">
+                <span>Descripción</span>
+                <input type="text" autocomplete="off" id="name" name="name" value="Nombre">
               </label>
               <label>
-                <span>Perfil</span>
-                <select id="profile" name="profile">
-                  <option>Selecciona una opción...</option>
-                  <optgroup label="Administración">
-                    <option>Root</option>
-                    <option>Admin</option>
-                  </optgroup>
-                  <optgroup label="Acciones">
-                    <option>Perfil 1</option>
-                    <option>Perfil 3</option>
-                    <option>Perfil 2</option>
-                  </optgroup>
-                  <option value="new">➕ Nuevo...</option>
+                <span>Icono</span>
+                <select name="icon" id="icon">
+                  <option>👤</option>
+                  <option>🧙‍♂️</option>
+                  <option>🧠</option>
+                  <option>🔔</option>
+                  <option>🎨</option>
                 </select>
               </label>
-              <style>
-                form:has(option[value="new"]:selected) [data-show] {
-                  display: block !important;
-                }
-              </style>
-              <div data-show hidden>
-                <label>
-                  <span>Nombre del perfil</span>
-                  <input type="text" autocomplete="off" id="name" name="name" value="Nombre">
-                </label>
-                <label>
-                  <span>Descripción</span>
-                  <input type="text" autocomplete="off" id="name" name="name" value="Nombre">
-                </label>
-                <label>
-                  <span>Icono</span>
-                  <select name="icon" id="icon">
-                    <option>👤</option>
-                    <option>🧙‍♂️</option>
-                    <option>🧠</option>
-                    <option>🔔</option>
-                    <option>🎨</option>
-                  </select>
-                </label>
-              </div>
-            </section>
-          </details>
-          <details>
-            <summary>Persona</summary>
-            <section>
-              <label>
-                <span>Nombre</span>
-                <input type="text"  autocomplete="off" id="name" name="name" value="Nombre">
-              </label>
-              <fieldset>
-                <legend>Apellidos</legend>
-                <div>
-                  <label>
-                    <span>Primer apellido</span>
-                    <input type="text"  autocomplete="off" id="first_last_name" name="first_last_name">
-                  </label>
-                  <label>
-                    <span>Segundo apellido</span>
-                    <input type="text"  autocomplete="off" id="second_last_name" name="second_last_name">
-                  </label>
-                </div>
-              </fieldset>
-              <label>
-                <span>Fecha de nacimiento</span>
-                <input type="date" autocomplete="off" id="birthdate" name="birthdate">
-              </label>
-              <div>
-                <span>Sexo</span>
-                <label>
-                  <span>Femenino</span>
-                  <input type="radio" autocomplete="off" id="gender_f" name="gender" value="Femenino" checked>
-                </label>
-                <label>
-                  <span>Masculino</span>
-                  <input type="radio" autocomplete="off" id="gender_m" name="gender" value="Masculino">
-                </label>
-              </div>
-            </section>
-          </details>
-          <details>
-            <summary>Estado</summary>
-            <div>
-              <div>
-                <span>Estados</span>
-                <div>
-                  <input type="files">
-                  <input type="text">
-                  <input type="text">
-                  <input type="color">
-                </div>
-                <button class="min">
-                  <span>Nueavo</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M12 5l0 14" />
-                    <path d="M5 12l14 0" />
-                  </svg>
-                </button>
-              </div>
             </div>
-          </details>
-          <details>
-            <summary>Organización</summary>
-            <div>
-              <label>
-                <span>Activo</span>
-                <input type="checkbox" id="name" name="name" value="Nombre">
-              </label>
+          </section>
+        </details>
+        <details open>
+          <summary>Persona</summary>
+          <section>
+            <label>
+              <span>Nombre</span>
+              <input type="text"  autocomplete="off" id="name" name="name" value="Nombre">
+            </label>
+            <fieldset>
+              <legend>Apellidos</legend>
               <div>
-                <span>Etiquetas</span>
-                <button class="btn tag">Tag 1</button>
-                <button class="btn tag">Tag 1</button>
-                <button class="btn tag">Tag 1</button>
-                <button class="btn tag">Tag 1</button>
-                <button class="min">
-                  <span>Agregar</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M12 5l0 14" />
-                    <path d="M5 12l14 0" />
-                  </svg>
-                </button>
+                <label>
+                  <span>Primer apellido</span>
+                  <input type="text"  autocomplete="off" id="first_last_name" name="first_last_name">
+                </label>
+                <label>
+                  <span>Segundo apellido</span>
+                  <input type="text"  autocomplete="off" id="second_last_name" name="second_last_name">
+                </label>
               </div>
+            </fieldset>
+            <label>
+              <span>Fecha de nacimiento</span>
+              <input type="date" autocomplete="off" id="birthdate" name="birthdate">
+            </label>
+            <div>
+              <span>Sexo</span>
+              <label>
+                <span>Femenino</span>
+                <input type="radio" autocomplete="off" id="gender_f" name="gender" value="Femenino" checked>
+              </label>
+              <label>
+                <span>Masculino</span>
+                <input type="radio" autocomplete="off" id="gender_m" name="gender" value="Masculino">
+              </label>
             </div>
-          </details>
-        </section>
-        <section class="tab">
-          Actividad
-        </section>
+          </section>
+        </details>
+        <details>
+          <summary>Estado</summary>
+          <div>
+            <div>
+              <span>Estados</span>
+              <div>
+                <input type="files">
+                <input type="text">
+                <input type="text">
+                <input type="color">
+              </div>
+              <button class="min">
+                <span>Nueavo</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 5l0 14" />
+                  <path d="M5 12l14 0" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>Organización</summary>
+          <div>
+            <label>
+              <span>Activo</span>
+              <input type="checkbox" id="name" name="name" value="Nombre">
+            </label>
+            <div>
+              <span>Etiquetas</span>
+              <button class="btn tag">Tag 1</button>
+              <button class="btn tag">Tag 1</button>
+              <button class="btn tag">Tag 1</button>
+              <button class="btn tag">Tag 1</button>
+              <button class="min">
+                <span>Agregar</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 5l0 14" />
+                  <path d="M5 12l14 0" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </details>
       </section>
-      <footer style="display: flex; flex-direction: row; justify-content: flex-end">
-        <button>
-          <span>Más opciones</span>
-        </button>
+      <footer>
         <button class="on">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -1473,6 +1262,9 @@
             <path d="M14 4l0 4l-6 0l0 -4" />
           </svg>
           <span>Guardar</span>
+        </button>
+        <button>
+          <span>Más opciones</span>
         </button>
       </footer>
     </form>

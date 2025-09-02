@@ -16,6 +16,7 @@
   --background-buttons: rgba(var(--color-text-value), 0.1);
   --color-1: rgb(0, 56, 223);
   --color-buttons: inherit;
+  --shadow: 0 0px 5px 0px rgba(0, 0, 0, .75);
 
   /*  ESPACIADO  */
   --padding: .5lh;
@@ -357,12 +358,32 @@ summary.col {
 }
 
 dialog {
-  border: 1px solid;
+  --border: 1px solid rgba(var(--color-text-value), 0.25);
+  
   border-radius: var(--radius-buttons, 0);
+  border: none;
+  box-shadow: var(--shadow);
   padding: 0;
 
-  & > * {
+  footer,
+  header {
     padding: var(--padding);
+  }
+
+  details {
+    border-top: var(--border);
+    
+    &:last-child {
+      border-bottom: var(--border);
+    }
+
+    :is(&:not(open), &:not([open])) {
+      padding: calc(var(--padding) / 2) var(--padding);
+    }
+
+    :is(&:open, &[open]) {
+      padding: var(--padding) var(--padding);
+    }
   }
 }
 
@@ -379,6 +400,10 @@ h1, h2, h3, h4, h5, h6, p {
   &:has(#theme_dark:checked) {
     --background-color-value: 23, 23, 23;
     --color-text-value: 230, 237, 243;
+
+    input[type=date]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
   }
 }
 
@@ -386,6 +411,10 @@ h1, h2, h3, h4, h5, h6, p {
   body:has(#theme_system:checked) {
     --background-color-value: 23, 23, 23;
     --color-text-value: 230, 237, 243;
+
+    input[type=date]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
   }
 }
 
@@ -490,7 +519,7 @@ h1, h2, h3, h4, h5, h6, p {
 .dropdown {
   background-color: var(--background-color);
   border-radius: calc(var(--radius-buttons, 0) * .5);
-  box-shadow: 0 0px 5px 0px rgba(0, 0, 0, .75);
+  box-shadow: var(--shadow);
 }
 
 .dropdown {
@@ -580,7 +609,6 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 details {
-  border-radius: var(--radius-buttons, 0);
 
   &:has(.dropdown) {
     position: relative;
@@ -604,6 +632,8 @@ details {
     }
 
     summary {
+      margin-left: calc(var(--padding) * -1);
+      color: rgba(var(--color-text-value), .5);
 
       &:after {
         --size-arrow: calc(var(--size-icon) / 3);
@@ -618,6 +648,10 @@ details {
         transform: rotate(45deg);
         width: var(--size-arrow);
       }
+
+      & + * {
+        padding-top: var(--padding);
+      }
     }
   }
 }
@@ -630,49 +664,84 @@ details {
 }
 
 /* FORMULARIOS */
-:is(form.inline, form:has([value="inline"]:checked)) {
-  label:has(:is(input, select, textarea)) {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-:is(form.block, form:has([value="block"]:checked)) {
-  
-  label:not(.btn) {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
-    padding: 0 var(--padding);
-    gap: 0;
-  }
-
-  :is(input, select, textarea) {
-    margin: 0 calc(var(--padding) * -1);
-    width: calc(100% + (var(--padding) * 2));
-  }
-}
-
 form {
-  fieldset,
-  label:has(:is(input, select, textarea)) {
-    align-items: center;
+
+  header + * *:has(> label > span) {
     display: grid;
     gap: var(--padding);
-    grid-template-rows: auto ;
   }
-  
-  :is(input, select, textarea) {
-    background-color: rgba(var(--color-text-value), 0.05);
-    border: 1px solid transparent;
-    border-radius: var(--radius-buttons, 0);
-    color: var(--color-text);
-    font-family: inherit;
-    font-size: inherit;
-    outline: 1px solid transparent;
-    padding: var(--padding-buttons, 0);
-    width: 100%;
-  
-    &:is(:focus, :hover) {
-      border-color: var(--color-1)
+
+  :is(&:has([name="layout_form"][value="inline"]:checked), .inline) {
+
+    label {
+      grid-template-columns: 1fr 1fr;
     }
+
+    fieldset {
+      display: grid;
+      grid-auto-columns: 1fr 1fr;
+      grid-auto-rows: auto;
+      margin: -1rem 0 0 0;
+      padding: 0;
+
+      div {
+        align-items: self-start;
+        grid-column: 2 / 3;
+        grid-template-columns: 1fr 1fr;
+
+
+        label {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto;
+
+          input {
+            grid-column: 1 / -1;
+            grid-row: 1 / 2;
+          }
+          
+          span {
+            font-size: small;
+            grid-column: 1 / -1;
+            grid-row: 2 / -1;
+          }
+        }
+      }
+
+      legend {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+        padding: 0;
+        transform: translateY(100%);
+      }
+    }
+  }
+}
+
+fieldset {
+  border: none;
+  padding: var(--padding) 0 0 0;
+}
+
+label:has(span) {
+  align-items: center;
+  display: grid;
+  gap: var(--padding);
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto;
+}
+
+:is(input, select, textarea) {
+  background-color: rgba(var(--color-text-value), 0.05);
+  border: 1px solid transparent;
+  border-radius: var(--radius-buttons, 0);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: inherit;
+  outline: 1px solid transparent;
+  padding: var(--padding-buttons, 0);
+  width: 100%;
+
+  &:is(:focus, :hover) {
+    border-color: var(--color-1)
   }
 }
