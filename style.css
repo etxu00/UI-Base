@@ -684,6 +684,29 @@ form {
     }
   }
 
+  :is(&:has([name="layout_form"][value="float"]:checked), .inline) {
+
+    label {
+      gap: 0;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+
+      :is(input, select, textarea) {
+        grid-column: 1 / -1;
+        grid-row: 1 / -1;
+        padding: calc(var(--padding) * 1.75) calc(var(--padding) * 1.75) calc(var(--padding) * 0.5);
+      }
+
+      span {
+        padding: calc(var(--padding) * 1) calc(var(--padding) * 3);
+        font-size: x-small;
+        grid-column: 1 / -1;
+        grid-row: 1 / 2;
+        z-index: 1;
+      }
+    }
+  }
+
   :is(&:has([name="layout_form"][value="inline"]:checked), .inline) {
 
     fieldset {
