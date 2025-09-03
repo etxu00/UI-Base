@@ -671,11 +671,20 @@ form {
     gap: var(--padding);
   }
 
-  :is(&:has([name="layout_form"][value="inline"]:checked), .inline) {
+  :is(&:has([name="layout_form"][value="block"]:checked), .inline) {
 
-    label {
-      grid-template-columns: 1fr 1fr;
+    fieldset,
+    legend {
+      margin: 0;
     }
+    
+    label {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+  }
+
+  :is(&:has([name="layout_form"][value="inline"]:checked), .inline) {
 
     fieldset {
       display: grid;
@@ -713,6 +722,10 @@ form {
         padding: 0;
         transform: translateY(100%);
       }
+    }
+
+    label {
+      grid-template-columns: 1fr 1fr;
     }
   }
 }
