@@ -12,6 +12,7 @@
 - Se agrego una página para demostración de avances
 - Visualización: Dropdown
 - Visualización: Toolbar
+- Formularios con visualizaciones personalizadas
 
 ## Cambios
 - Se definio el tema del sistema como tema por defecto.
@@ -22,3 +23,4 @@
 - Se agregaron estilos para los <details> dentro de un <dialog>
 - Se corrigieron estilos para los botones dentro de un <dialog>
 - Se modifico el maquetado de las etiquetas
+- Se eliminaron IDs innecesarios y se mejoro el HTML de la DEMO

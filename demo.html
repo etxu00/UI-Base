@@ -117,6 +117,16 @@
       transform: translate(-50%, -50%);
       width: 400px;
 
+      footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+
+        .on {
+          order: 1;
+        }
+      }
+
       label {
         position: relative;
       }
@@ -141,21 +151,6 @@
       hr {
         width: 100%;
         margin: 0;
-      }
-
-      input {
-        display: none;
-      }
-
-      section {
-        display: grid;
-        gap: .5lh;
-      }
-
-      summary {
-        width: 100% !important;
-        display: block !important;
-        border-radius: 0 !important;
       }
     }
 
@@ -244,7 +239,8 @@
         </svg>
         <span>Preferencias</span>
       </button>
-      <button class="default on" data-shortcut="Ctrl + Enter">
+      <button class="default on" data-shortcut="Ctrl + Enter"
+        onclick="dialog_forms.show()">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path d="M12 5l0 14" />
@@ -433,7 +429,9 @@
     <table>
       <thead>
         <tr>
-          <th scope="col"><input type="checkbox"></th>
+          <th scope="col">
+            <input type="checkbox" id="select_all_rows" name="select_all_rows">
+          </th>
           <th scope="col">Icono</th>
           <th scope="col">Nombre</th>
           <th scope="col">Usuario</th>
@@ -1058,84 +1056,311 @@
       </details>
     </section>
   </dialog>
-  <script>
-    const templateItems = `
-      <tr>
-        <td><input type="checkbox"></td>
-        <td>
+  <dialog id="dialog_forms">
+    <form>
+      <header>
+        <h7 style="margin-right: auto">Usuario</h7>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="default" hidden>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-            <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
-            <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
           </svg>
-        </td>
-        <td>Edgar Bañuelos Estrada</td>
-        <td>etxu00</td>
-        <td>admin</td>
-        <td>etxu00@gmail.com</td>
-        <td>admin</td>
-        <td>
-          <a href="/tags/tag-1" class="btn tag">Tag 1</a>
-          <a href="/tags/tag-2" class="btn tag">Tag 2</a>
-          <a href="/tags/tag-3" class="btn tag">Tag 3</a>
-          ...
-          <a href="/tags/tag-4" class="btn tag">Tag n</a>
-        </td>
-        <td>Hace 36 años</td>
-        <td>22/09/1988</td>
-        <td>En lineal</td>
-        <td>Activo</td>
-        <td class="toolbar min">
-          <button>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path
-                d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" />
-              <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
-            </svg>
-            <span>Duplicar</span>
-          </button>
-          <button>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-              <path d="M13.5 6.5l4 4" />
-            </svg>
-            <span>Editar</span>
-          </button>
-          <button>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
-              <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
-            </svg>
-            <span>Desactivar</span>
-          </button>
-          <button>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-              <path
-                d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z">
-              </path>
-            </svg>
-            <span>Favoritos</span>
-          </button>
-          <button>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-              <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path>
-              <path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path>
-              <path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path>
-            </svg>
-            <span>Menú</span>
-          </button>
-        </td>
-      </tr>
-    `
-    const $container = document.querySelector('tbody')
-    const numItems = 20
+          <span>Predeterminado</span>
+        </label>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="inline" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+            <path d="M12 4l0 16" />
+          </svg>
+          <span>En línea</span>
+        </label>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="block" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+            <path d="M4 12l16 0" />
+          </svg>
+          <span>En bloque</span>
+        </label>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="float" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M8 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" />
+            <path d="M16 16v2a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h2" />
+          </svg>
+          <span>Flotante</span>
+        </label>
+        <label class="btn min">
+          <input type="radio" name="layout_form" value="simple" hidden checked>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M20 4l0 16" />
+            <path d="M4 9m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" />
+          </svg>
+          <span>Simple</span>
+        </label>
+        <button class="min" type="button" title="Cerrar preferencias" data-shortcut="Esc"
+          onclick="dialog_forms.close()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M18 6l-12 12" />
+            <path d="M6 6l12 12" />
+          </svg>
+          <span>Cerrar</span>
+        </button>
+      </header>
+      <section>
+        <details>
+          <summary>General</summary>
+          <section>
+            <label>
+              <span>Usuario</span>
+              <input type="text" autocomplete="off" name="user" value="Nombre">
+            </label>
+            <label>
+              <span>Correo electrónico</span>
+              <input type="email" autocomplete="off" name="email">
+            </label>
+            <label>
+              <span>Perfil</span>
+              <select id="profile" name="profile">
+                <option>Selecciona una opción...</option>
+                <optgroup label="Administración">
+                  <option>Root</option>
+                  <option>Admin</option>
+                </optgroup>
+                <optgroup label="Acciones">
+                  <option>Perfil 1</option>
+                  <option>Perfil 3</option>
+                  <option>Perfil 2</option>
+                </optgroup>
+                <option value="new">➕ Nuevo...</option>
+              </select>
+            </label>
+            <div data-show hidden>
+              <label>
+                <span>Nombre del perfil</span>
+                <input type="text" autocomplete="off" name="new_profile_name" value="Nombre">
+              </label>
+              <label>
+                <span>Descripción</span>
+                <input type="text" autocomplete="off" name="new_profile_description" value="Nombre">
+              </label>
+              <label>
+                <span>Icono</span>
+                <select name="new_profile_icon">
+                  <option>👤</option>
+                  <option>🧙‍♂️</option>
+                  <option>🧠</option>
+                  <option>🔔</option>
+                  <option>🎨</option>
+                </select>
+              </label>
+            </div>
+          </section>
+        </details>
+        <details>
+          <summary>Persona</summary>
+          <section>
+            <label>
+              <span>Nombre</span>
+              <input type="text"  autocomplete="off" name="name" value="">
+            </label>
+            <fieldset>
+              <legend>Apellidos</legend>
+              <div>
+                <label>
+                  <span>Primer apellido</span>
+                  <input type="text"  autocomplete="off" name="first_last_name">
+                </label>
+                <label>
+                  <span>Segundo apellido</span>
+                  <input type="text"  autocomplete="off" name="second_last_name">
+                </label>
+              </div>
+            </fieldset>
+            <label>
+              <span>Fecha de nacimiento</span>
+              <input type="date" autocomplete="off" name="birthdate">
+            </label>
+            <div>
+              <span>Sexo</span>
+              <label>
+                <span>Femenino</span>
+                <input type="radio" autocomplete="off" name="gender" value="Femenino" checked>
+              </label>
+              <label>
+                <span>Masculino</span>
+                <input type="radio" autocomplete="off" name="gender" value="Masculino">
+              </label>
+            </div>
+          </section>
+        </details>
+        <details>
+          <summary>Estado</summary>
+          <div>
+            <span>Estados</span>
+            <div>
+              <template>
+                <div style="display: flex;">
+                  <input type="files">
+                  <input type="text">
+                  <textarea></textarea>
+                  <input type="color">
+                  <button type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M4 7l16 0" />
+                      <path d="M10 11l0 6" />
+                      <path d="M14 11l0 6" />
+                      <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                      <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                    </svg>
+                  </button>
+                </div>
+              </template>
+            </div>
+            <button class="min" type="button">
+              <span>Nuevo</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M12 5l0 14" />
+                <path d="M5 12l14 0" />
+              </svg>
+            </button>
+          </div>
+        </details>
+        <details>
+          <summary>Organización</summary>
+          <div>
+            <label>
+              <span>Activo</span>
+              <input type="checkbox" name="active">
+            </label>
+            <div>
+              <span>Etiquetas</span>
+              <button class="btn tag" type="button">Tag 1</button>
+              <button class="btn tag" type="button">Tag 2</button>
+              <button class="btn tag" type="button">Tag ...</button>
+              <button class="btn tag" type="button">Tag N</button>
+              <button class="min" type="button">
+                <span>Agregar</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 5l0 14" />
+                  <path d="M5 12l14 0" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </details>
+      </section>
+      <footer>
+        <button class="on">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2" />
+            <path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+            <path d="M14 4l0 4l-6 0l0 -4" />
+          </svg>
+          <span>Guardar</span>
+        </button>
+        <button>
+          <span>Más opciones</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+  <template id="template_tr">
+    <tr>
+      <td><input type="checkbox" name="select-1"></td>
+      <td>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+          <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+        </svg>
+      </td>
+      <td>Edgar Bañuelos Estrada</td>
+      <td>etxu00</td>
+      <td>admin</td>
+      <td>etxu00@gmail.com</td>
+      <td>admin</td>
+      <td>
+        <a href="/tags/tag-1" class="btn tag">Tag 1</a>
+        <a href="/tags/tag-2" class="btn tag">Tag 2</a>
+        <a href="/tags/tag-3" class="btn tag">Tag 3</a>
+        ...
+        <a href="/tags/tag-4" class="btn tag">Tag n</a>
+      </td>
+      <td>Hace 36 años</td>
+      <td>22/09/1988</td>
+      <td>En lineal</td>
+      <td>Activo</td>
+      <td class="toolbar min">
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path
+              d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" />
+            <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+          </svg>
+          <span>Duplicar</span>
+        </button>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+            <path d="M13.5 6.5l4 4" />
+          </svg>
+          <span>Editar</span>
+        </button>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+            <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+          </svg>
+          <span>Desactivar</span>
+        </button>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path
+              d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z">
+            </path>
+          </svg>
+          <span>Favoritos</span>
+        </button>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path>
+            <path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path>
+            <path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path>
+          </svg>
+          <span>Menú</span>
+        </button>
+      </td>
+    </tr>
+  </template>
+  <script>
+    const $tbody = document.querySelector('tbody')
+    const $templateTr = document.getElementById('template_tr')
+    const numItems = 0
+
     for (let i = 0; i < numItems; i++) {
-      $container.insertAdjacentHTML('beforeend', templateItems)
+      // Clona el contenido del template
+      const clone = $templateTr.content.cloneNode(true)
+      // Busca el input dentro del clon y cambia el atributo name
+      const input = clone.querySelector('input[name^="select-"]')
+      if (input) input.name = `select-${i + 1}`
+      $tbody.appendChild(clone)
     }
   </script>
 </body>
