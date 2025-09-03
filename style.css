@@ -751,6 +751,27 @@ form {
       grid-template-columns: 1fr 1fr;
     }
   }
+
+  :is(&:has([name="layout_form"][value="simple"]:checked), .simple) {
+    label {
+      align-items: center;
+      gap: var(--padding);
+      grid-template-columns: auto 1fr;
+
+      input {
+        field-sizing: content;
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+      }
+      
+      span {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        transform-origin: center left;
+        z-index: 1;
+      }
+    }
+  }
 }
 
 fieldset {
