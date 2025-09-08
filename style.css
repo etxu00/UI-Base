@@ -10,7 +10,7 @@
   /* BOTONES */
   --font-size-buttons: 14px;
   --radius-buttons: 0;
-  --gap-buttons: .25lh;
+  --gap-buttons: .5lh;
 
   /* ESTILOS */
   --background-buttons: rgba(var(--color-text-value), 0.1);
@@ -440,6 +440,7 @@ h1, h2, h3, h4, h5, h6, p {
   justify-items: center;
 }
 
+/* TOOLBAR*/
 .toolbar,
 .toolbar section:not(.dropdown) {
   display: flex;
@@ -605,6 +606,38 @@ h1, h2, h3, h4, h5, h6, p {
 
   span {
     margin-right: auto;
+  }
+}
+
+/* SIDEBAR */
+.sidebar {
+
+  :is(button, .btn, .button) {
+    justify-content: flex-start;
+    width: 100%;
+
+    &:not(:hover) + .submenu:not(:hover) {
+      display: none;
+    }
+
+    &:has(+ .submenu):not(:hover):after {
+      content: '+';
+      margin-left: auto;
+    }
+  }
+
+  /* TODO: Eliminar duplicado con el estilo DROPDOWN */
+  [data-title]:before {
+    content: attr(data-title);
+    display: block;
+    font-size: small;
+    opacity: 0.5;
+    padding-bottom: 0;
+    padding: var(--padding-buttons, 0);
+  }
+
+  .submenu > * {
+    margin-left: calc(var(--padding) * 1.5);
   }
 }
 
